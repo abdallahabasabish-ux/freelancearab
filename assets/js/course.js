@@ -16,7 +16,7 @@ const toast = (m, t) => window.AFA?.toast(m, t);
 
 initHeaderAuth();
 
-const courseId = new URLSearchParams(location.search).get('id');
+const courseId = new URLSearchParams(location.search).get('id') || document.documentElement.dataset.courseId;
 if (!courseId) {
   location.replace('/courses.html');
 } else {
@@ -54,7 +54,9 @@ async function main() {
 /* ============ SEO الديناميكي ============ */
 function renderSEO(course) {
   const thumb = getThumb(course) || undefined;
-  const pageURL = `${location.origin}/course.html?id=${course.id}`;
+  const pageURL = document.documentElement.dataset.courseId
+    ? document.querySelector('link[rel="canonical"]').href
+    : `${location.origin}/course.html?id=${course.id}`;
 
   setPageSEO({
     title: course.title,

@@ -6,7 +6,7 @@
 
 const SITE_NAME     = 'أكاديمية عرب فريلانسر';
 const SITE_URL      = 'https://courses.freelancearab.com';
-const DEFAULT_IMAGE = `${SITE_URL}/assets/icons/icon-512.png`;
+const DEFAULT_IMAGE = `${SITE_URL}/assets/icons/og-image.png`;
 
 function upsertMeta(attr, key, content) {
   if (!content) return;
@@ -63,7 +63,7 @@ export function setCourseJSONLD(course, image) {
     name: course.title,
     description: course.shortDesc || course.description || '',
     inLanguage: 'ar',
-    url: `${SITE_URL}/course.html?id=${course.id}`,
+    url: document.documentElement.dataset.courseId ? document.querySelector('link[rel="canonical"]').href : `${SITE_URL}/course.html?id=${course.id}`,
     ...(image ? { image } : {}),
     provider: { '@type': 'Organization', name: SITE_NAME, sameAs: `${SITE_URL}/` },
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', category: 'Free' }

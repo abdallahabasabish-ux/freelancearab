@@ -1,3 +1,4 @@
+import { courseHref } from './course-slugs.js';
 /* ============================================================
    courses-data.js — طبقة الوصول لبيانات الكورسات
    تُستخدم في: index.html (home.js) + courses.html + course.html
@@ -112,7 +113,7 @@ export async function fetchCourseById(id) {
 export function renderCourseCard(course) {
   const el = document.createElement('a');
   el.className = 'course-card card';
-  el.href = `/course.html?id=${course.id}`;
+  el.href = courseHref(course.id);
   el.setAttribute('aria-label', course.title);
 
   const level = LEVELS[course.level];

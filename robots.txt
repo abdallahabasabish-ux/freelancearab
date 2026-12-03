@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard.html
+Disallow: /profile.html
+Disallow: /notifications.html
+Disallow: /certificates.html
+Disallow: /lesson.html
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /course.html
+
+Sitemap: https://courses.freelancearab.com/sitemap.xml
