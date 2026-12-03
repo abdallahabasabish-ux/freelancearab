@@ -1,0 +1,121 @@
+/* ============================================================
+   pro.css — طبقة التصميم الاحترافي (أسلوب منصات الكورسات)
+   تُحمَّل بعد style.css وcourses.css وتعدّل الشكل فقط
+   ============================================================ */
+:root { --radius: 10px; --radius-lg: 14px; --header-h: 72px; }
+body { background: var(--bg); letter-spacing: 0; }
+
+/* ---------- الهيدر ---------- */
+.site-header { background: var(--bg); backdrop-filter: none; border-bottom: 1px solid var(--border); box-shadow: 0 1px 0 rgba(16,24,40,.03); }
+.main-nav { background: transparent; border: 0; box-shadow: none; padding: 0; gap: .25rem; }
+.nav-link { border-radius: 0; background: transparent !important; box-shadow: none !important; color: var(--text-2); font-weight: 700; position: relative; padding-inline: .9rem; }
+.nav-link:hover { color: var(--primary-ink); }
+.nav-link.active { color: var(--primary-ink); }
+.nav-link.active::after { content: ""; position: absolute; inset-inline: .9rem; bottom: -1.35rem; height: 3px; background: var(--accent); border-radius: 3px 3px 0 0; }
+.btn-login { border-radius: 8px; }
+.brand-name { font-weight: 800; }
+
+/* ---------- أزرار ---------- */
+.btn { border-radius: 8px; font-weight: 800; }
+.btn-accent { background: var(--accent); color: #1b1203; box-shadow: none; }
+.btn-accent:hover { background: var(--accent-dark); color: #fff; transform: none; box-shadow: none; }
+
+/* ---------- الهيرو (الرئيسية) ---------- */
+.hero-pro { background: linear-gradient(180deg, #eef3ff 0%, #ffffff 100%); color: var(--text); padding-block: 3.5rem 3.5rem; border-bottom: 1px solid var(--border); }
+[data-theme="dark"] .hero-pro { background: linear-gradient(180deg, #0f1a33 0%, var(--bg) 100%); }
+.hero-pro::before, .hero-pro::after { display: none; }
+.hero-pro-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
+.hero-pro-text { text-align: start; }
+.hero-pro .hero-badge { background: #fff; color: var(--primary-ink); border: 1px solid var(--border); box-shadow: var(--shadow-sm); margin-bottom: 1.25rem; }
+[data-theme="dark"] .hero-pro .hero-badge { background: var(--surface); }
+.hero-pro h1 { color: var(--text); font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.35; font-weight: 900; margin-bottom: 1rem; }
+.hero-pro h1 .highlight { color: var(--primary-ink); background: linear-gradient(transparent 62%, rgba(245,158,11,.35) 62%); }
+.hero-pro .lead { color: var(--text-2); font-size: 1.1rem; line-height: 2; max-width: 34rem; margin: 0 0 1.5rem; }
+.hero-search { display: flex; align-items: center; gap: .5rem; background: var(--surface); border: 2px solid var(--primary); border-radius: 12px; padding: .4rem .5rem .4rem .4rem; max-width: 36rem; box-shadow: var(--shadow-md); }
+.hero-search .icon { margin-inline: .6rem .1rem; color: var(--text-3); flex-shrink: 0; }
+.hero-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 1rem; padding: .6rem .3rem; }
+.hero-search .btn { min-height: 44px; padding-inline: 1.4rem; }
+.hero-points { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.25rem; color: var(--text-2); font-weight: 600; font-size: .92rem; }
+.hero-points li { display: inline-flex; align-items: center; gap: .4rem; }
+.hero-points .icon { color: var(--success); }
+
+.hero-pro-visual { position: relative; min-height: 320px; display: grid; place-items: center; }
+.hero-pro-visual::before { content: ""; position: absolute; inset: 8% 6%; background: radial-gradient(circle at 30% 30%, rgba(245,158,11,.28), transparent 55%), radial-gradient(circle at 70% 70%, rgba(30,58,138,.25), transparent 55%); border-radius: 32px; }
+.hv-main { position: relative; width: min(100%, 360px); background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1rem; box-shadow: var(--shadow-lg); }
+.hv-screen { aspect-ratio: 16/10; border-radius: 12px; background: linear-gradient(135deg, var(--primary), #3b5bc9); display: grid; place-items: center; color: #fff; }
+.hv-screen .icon { width: 3.2rem; height: 3.2rem; }
+.hv-lines { display: grid; gap: .5rem; margin: 1rem 0 .9rem; }
+.hv-lines i { display: block; height: 10px; border-radius: 6px; background: var(--border); }
+.hv-lines i.short { width: 55%; }
+.hv-progress { height: 8px; background: var(--border); border-radius: 8px; overflow: hidden; }
+.hv-progress span { display: block; height: 100%; background: var(--accent); border-radius: 8px; }
+.hv-chip { position: absolute; display: inline-flex; align-items: center; gap: .45rem; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: .55rem 1rem; font-weight: 800; font-size: .88rem; box-shadow: var(--shadow-md); }
+.hv-chip .icon { color: var(--accent-dark); }
+.hv-cert { top: 12%; inset-inline-start: 0; }
+.hv-free { bottom: 12%; inset-inline-end: 0; }
+@media (max-width: 860px) {
+  .hero-pro-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-pro-visual { min-height: 0; padding-block: 1rem; }
+  .hv-main { width: min(100%, 300px); }
+  .hero-pro { padding-block: 2.5rem; }
+  .hero-search .btn { padding-inline: 1rem; }
+}
+
+/* ---------- الأقسام ---------- */
+.section { padding-block: 3.5rem; }
+.section-head { text-align: start; max-width: none; margin: 0 0 1.75rem; }
+.section-head h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 900; margin-bottom: .35rem; }
+.section-head .eyebrow { display: none; }
+.section-alt { background: var(--bg); }
+#courses { padding-top: 3rem; }
+
+/* ---------- بطاقة الكورس (أسلوب Udemy) ---------- */
+.courses-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+.course-card { border: 1px solid var(--border); border-radius: 12px; box-shadow: none; overflow: hidden; background: var(--surface); transition: box-shadow .2s, transform .2s; }
+.course-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.course-media { aspect-ratio: 16/9; border-radius: 0; background: linear-gradient(135deg, var(--primary), #3b5bc9); position: relative; }
+.course-media .course-thumb { width: 100%; height: 100%; object-fit: cover; }
+.course-badge { position: absolute; top: .6rem; inset-inline-start: .6rem; background: #fff; color: var(--text); border-radius: 6px; font-weight: 800; font-size: .72rem; padding: .25rem .6rem; box-shadow: var(--shadow-sm); z-index: 1; }
+.course-body { padding: 1rem 1.1rem 1.15rem; gap: .55rem; }
+.course-body h3 { font-size: 1.02rem; font-weight: 800; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.course-desc { font-size: .88rem; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.course-meta { font-size: .8rem; color: var(--text-2); gap: .4rem .9rem; }
+.course-footer { border-top: 1px solid var(--border); padding-top: .75rem; margin-top: auto; }
+.course-footer .btn { display: none; }
+.price-tag { background: var(--success-soft); color: var(--success); border-radius: 6px; font-weight: 900; padding: .25rem .7rem; }
+
+/* ---------- الميزات والخطوات ---------- */
+.feature-card { border-radius: 12px; box-shadow: none; }
+.feature-card:hover { transform: none; box-shadow: var(--shadow-sm); }
+#features { background: var(--bg-alt); }
+#features .section-head, #how-it-works .section-head, #community .section-head { text-align: center; margin-inline: auto; max-width: 640px; }
+.cta-band { border-radius: 16px; }
+
+/* ---------- صفحة الكورس ---------- */
+.course-hero { background: #14213d; color: #fff; padding-block: 2.25rem 2.75rem; }
+.course-hero::after { display: none; }
+.course-hero .container { max-width: var(--container); }
+.course-hero h1 { font-size: clamp(1.5rem, 3.4vw, 2.2rem); font-weight: 900; line-height: 1.45; max-width: 46rem; }
+.course-hero .hero-meta { gap: .6rem 1.5rem; color: rgba(255,255,255,.9); }
+@media (min-width: 992px) {
+  .course-hero { padding-bottom: 3.5rem; }
+  .course-hero h1, .course-hero .hero-meta, .course-hero .breadcrumb { max-width: calc(100% - 380px); }
+  .course-layout { margin-top: -2.75rem; align-items: start; }
+  .course-sidebar { position: sticky; top: calc(var(--header-h) + 1rem); }
+}
+.sidebar-card { border-radius: 14px; box-shadow: var(--shadow-lg); border: 1px solid var(--border); }
+.about-card { border-radius: 12px; box-shadow: none; border: 1px solid var(--border); }
+.about-card h2 { font-size: 1.25rem; font-weight: 900; }
+.module { border-radius: 10px; }
+.static-course { max-width: 860px; }
+
+/* ---------- الفوتر ---------- */
+.site-footer { background: #0f172a; }
+@media (max-width: 640px) { .hero-pro-visual { display: none; } .hero-pro { padding-block: 2rem; } }
+
+.course-soon { border-style: dashed; background: var(--bg-alt); display: grid; place-items: center; min-height: 280px; }
+.course-soon:hover { transform: none; box-shadow: none; }
+.soon-inner { text-align: center; padding: 1.5rem; display: grid; gap: .6rem; justify-items: center; }
+.soon-inner .icon { color: var(--accent-dark); }
+.soon-inner h3 { font-size: 1.05rem; font-weight: 800; }
+.soon-inner p { color: var(--text-2); font-size: .88rem; line-height: 1.8; }

@@ -45,7 +45,8 @@ def head(title, desc, canon, extra='', robots=''):
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/pages.css">
   <link rel="stylesheet" href="/assets/css/courses.css">
-{extra}</head>
+{extra}  <link rel="stylesheet" href="/assets/css/pro.css">
+</head>
 <body>
 '''
 

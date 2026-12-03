@@ -69,6 +69,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/pro.css">
 </head>
 <body>
 
@@ -103,43 +104,72 @@
 
   <main>
     <!-- ================= Hero ================= -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-content">
-          <span class="hero-badge">
-            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-graduation-cap"></use></svg>
-            منصة عربية 100% — مجانية بالكامل
-          </span>
-          <h1>تعلّم مهارات <span class="highlight">العمل الحر</span> وانطلق في سوق الفريلانس</h1>
-          <p class="lead">كورسات عربية احترافية بأسلوب عملي: دروس مرتبة، ملفات قابلة للتحميل، تتبع دقيق لتقدمك، وشهادة إتمام تحصل عليها بعد إكمال كل كورس.</p>
-          <div class="hero-cta">
-            <a href="/register.html" class="btn btn-accent btn-lg">
-              <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-zap"></use></svg>
-              ابدأ التعلم مجاناً
-            </a>
-            <a href="/courses.html" class="btn btn-light btn-lg">
-              استعرض الكورسات
-              <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-left"></use></svg>
-            </a>
+    <section class="hero hero-pro">
+      <div class="container hero-pro-grid">
+        <div class="hero-pro-text">
+          <span class="hero-badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-graduation-cap"></use></svg> كورسات عربية مجانية بشهادة إتمام</span>
+          <h1>ابدأ مشوارك في <span class="highlight">العمل الحر</span> بمهارة حقيقية</h1>
+          <p class="lead">دروس مرتبة بالعربي من مدربين متخصصين، تتبع لتقدمك، واختبارات قصيرة، وشهادة موثقة بعد كل كورس. كل ده مجاناً وعلى سرعتك.</p>
+          <form class="hero-search" action="/courses.html" method="get" role="search">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-search"></use></svg>
+            <input type="search" name="q" placeholder="ابحث عن كورس: فوتوشوب، تصميم، برمجة..." aria-label="ابحث عن كورس" autocomplete="off">
+            <button type="submit" class="btn btn-accent">ابحث</button>
+          </form>
+          <ul class="hero-points">
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-check-circle"></use></svg> مجاني 100%</li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-check-circle"></use></svg> شهادة إتمام موثقة</li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-check-circle"></use></svg> تعلّم من الموبايل أو الكمبيوتر</li>
+          </ul>
+        </div>
+        <div class="hero-pro-visual" aria-hidden="true">
+          <div class="hv-card hv-main">
+            <div class="hv-screen"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-play-circle"></use></svg></div>
+            <div class="hv-lines"><i></i><i></i><i class="short"></i></div>
+            <div class="hv-progress"><span style="width:68%"></span></div>
           </div>
+          <div class="hv-chip hv-cert"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-award"></use></svg> شهادة إتمام</div>
+          <div class="hv-chip hv-free"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-zap"></use></svg> مجاني بالكامل</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= الكورسات (تُعبأ ديناميكياً في المرحلة 3) ================= -->
+    <section class="section section-alt" id="courses">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-book-open"></use></svg>
+            الكورسات
+          </span>
+          <h2>ابدأ من الكورس المناسب لك</h2>
+          <p>كورسات مجانية بالعربي، مرتبة ومعها شهادة إتمام.</p>
         </div>
 
-        <div class="hero-stats">
-          <div class="stat">
-            <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-book-open"></use></svg>
-            <div class="stat-label">كورسات متخصصة</div>
+        <div class="courses-grid" id="coursesGrid">
+          <!-- هياكل تحميل مؤقتة — تُستبدل بالكورسات الحقيقية في المرحلة 3 -->
+          <div class="course-card card">
+            <div class="course-media skeleton"></div>
+            <div class="course-body">
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text"></div>
+            </div>
           </div>
-          <div class="stat">
-            <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-award"></use></svg>
-            <div class="stat-label">شهادات إتمام موثقة</div>
+          <div class="course-card card">
+            <div class="course-media skeleton"></div>
+            <div class="course-body">
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text"></div>
+            </div>
           </div>
-          <div class="stat">
-            <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-clock"></use></svg>
-            <div class="stat-label">تعلم بسرعتك الخاصة</div>
-          </div>
-          <div class="stat">
-            <svg class="icon icon-lg" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-users"></use></svg>
-            <div class="stat-label">مجتمع فريلانسرز عرب</div>
+          <div class="course-card card">
+            <div class="course-media skeleton"></div>
+            <div class="course-body">
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -236,47 +266,6 @@
       </div>
     </section>
 
-    <!-- ================= الكورسات (تُعبأ ديناميكياً في المرحلة 3) ================= -->
-    <section class="section section-alt" id="courses">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">
-            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-book-open"></use></svg>
-            الكورسات
-          </span>
-          <h2>ابدأ من الكورس المناسب لك</h2>
-          <p>يتم تحميل أحدث الكورسات المنشورة هنا تلقائياً.</p>
-        </div>
-
-        <div class="courses-grid" id="coursesGrid">
-          <!-- هياكل تحميل مؤقتة — تُستبدل بالكورسات الحقيقية في المرحلة 3 -->
-          <div class="course-card card">
-            <div class="course-media skeleton"></div>
-            <div class="course-body">
-              <div class="skeleton skeleton-text"></div>
-              <div class="skeleton skeleton-text"></div>
-              <div class="skeleton skeleton-text"></div>
-            </div>
-          </div>
-          <div class="course-card card">
-            <div class="course-media skeleton"></div>
-            <div class="course-body">
-              <div class="skeleton skeleton-text"></div>
-              <div class="skeleton skeleton-text"></div>
-              <div class="skeleton skeleton-text"></div>
-            </div>
-          </div>
-          <div class="course-card card">
-            <div class="course-media skeleton"></div>
-            <div class="course-body">
-              <div class="skeleton skeleton-text"></div>
-              <div class="skeleton skeleton-text"></div>
-              <div class="skeleton skeleton-text"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- ================= كيف تبدأ ================= -->
     <section class="section" id="how-it-works">
