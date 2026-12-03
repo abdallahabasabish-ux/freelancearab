@@ -120,3 +120,55 @@ body { background: var(--bg); letter-spacing: 0; }
 .soon-inner h3 { font-size: 1.05rem; font-weight: 800; }
 .soon-inner p { color: var(--text-2); font-size: .88rem; line-height: 1.8; }
 @media (max-width: 480px) { .header-actions .btn-accent { display: none; } .brand-name { white-space: nowrap; max-width: none; } }
+
+/* ============================================================
+   هوية عرب فريلانسر: كحلي #0f3966→#162960 + برتقالي #fe8a02 + خلفية كريمية
+   (نفس غلاف مقالات المدونة: كحلي، خط برتقالي علوي، إطار ذهبي رفيع)
+   ============================================================ */
+:root {
+  --accent: #fe8a02; --accent-dark: #d97300; --accent-soft: rgba(254,138,2,.12);
+  --bg: #fffdfc; --bg-alt: #f6f4f1; --surface: #ffffff; --text: #1e1e1e; --text-2: #55555a; --border: #ebe7e2;
+  --navy-1: #0f3966; --navy-2: #162960;
+}
+.brand-wordmark { display: inline-flex; align-items: center; gap: .6rem; }
+.brand-logo-wm { height: 34px; width: auto; display: block; }
+.brand-sub { font-weight: 800; font-size: .82rem; color: var(--text-2); border-inline-start: 2px solid var(--accent); padding-inline-start: .6rem; line-height: 1.2; }
+.site-header { background: var(--bg); }
+.btn-accent { background: var(--accent); color: #fff; }
+.btn-accent:hover { background: var(--accent-dark); }
+
+/* الهيرو بغلاف المدونة */
+.hero-pro { background: linear-gradient(135deg, var(--navy-1) 0%, var(--navy-2) 100%); color: #fff; border-bottom: 0; border-top: 4px solid var(--accent); position: relative; padding-block: 3.75rem; }
+.hero-pro::before { display: block; content: ""; position: absolute; inset: 14px; border: 1px solid rgba(254,189,2,.45); border-radius: 6px; pointer-events: none; background: none; width: auto; height: auto; }
+.hero-pro::after { display: block; content: "freelancearab.com"; position: absolute; inset-inline-start: 34px; bottom: 26px; font-size: .78rem; letter-spacing: .08em; color: rgba(255,255,255,.55); background: none; width: auto; height: auto; direction: ltr; }
+[data-theme="dark"] .hero-pro { background: linear-gradient(135deg, var(--navy-1) 0%, var(--navy-2) 100%); }
+.hero-pro .hero-badge { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.28); box-shadow: none; }
+.hero-pro .hero-badge .icon { color: var(--accent); }
+.hero-pro h1 { color: #fff; }
+.hero-pro h1 .highlight { color: var(--accent); background: none; }
+.hero-pro .lead { color: rgba(255,255,255,.86); }
+.hero-search { border-color: var(--accent); box-shadow: 0 10px 30px -10px rgba(0,0,0,.45); }
+.hero-points { color: rgba(255,255,255,.88); }
+.hero-points .icon { color: var(--accent); }
+.hero-pro-visual::before { background: radial-gradient(circle at 30% 30%, rgba(254,138,2,.35), transparent 55%), radial-gradient(circle at 75% 75%, rgba(255,255,255,.12), transparent 55%); }
+.hv-screen { background: linear-gradient(135deg, var(--navy-1), var(--navy-2)); border-bottom: 3px solid var(--accent); }
+.hv-main, .hv-chip { color: var(--text); }
+
+/* بانر الكورس */
+.course-hero { background: linear-gradient(135deg, var(--navy-1) 0%, var(--navy-2) 100%); border-top: 4px solid var(--accent); position: relative; }
+.course-hero::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(254,189,2,.35); border-radius: 6px; pointer-events: none; }
+.course-hero .breadcrumb a, .course-hero .breadcrumb .sep { color: rgba(255,255,255,.7); }
+
+/* بطاقات وعناصر */
+.course-media { background: linear-gradient(135deg, var(--navy-1), var(--navy-2)); border-bottom: 3px solid var(--accent); }
+.course-card:hover { border-color: var(--accent); }
+.nav-link.active::after { background: var(--accent); }
+.hero-search .icon { color: var(--text-3); }
+#features { background: var(--bg-alt); }
+.feature-icon { background: var(--accent-soft); }
+.cta-band { background: linear-gradient(135deg, var(--navy-1), var(--navy-2)); border-top: 4px solid var(--accent); }
+
+/* الفوتر */
+.site-footer { background: #1e1e1e; border-top: 4px solid var(--accent); }
+.site-footer .brand-wordmark { background: #fff; padding: .55rem .9rem; border-radius: 10px; width: fit-content; }
+@media (max-width: 480px) { .brand-sub { display: none; } .brand-logo-wm { height: 30px; } }
