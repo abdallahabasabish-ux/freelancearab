@@ -11,8 +11,8 @@ TODAY = datetime.date.today().isoformat()
 esc = html.escape
 
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
-HEADER = re.search(r'  <header class="site-header".*?</header>', idx, re.S).group(0)
-FOOTER = re.search(r'  <footer class="site-footer">.*?</footer>', idx, re.S).group(0)
+HEADER = re.search(r'  <div class="topbar">.*?</div></div>\n', idx, re.S).group(0) + re.search(r'  <header class="site-header".*?</header>', idx, re.S).group(0)
+FOOTER = re.search(r'  <footer class="site-footer[^"]*">.*?</footer>', idx, re.S).group(0)
 HEADER = HEADER.replace('nav-link active', 'nav-link')
 HEAD_THEME = re.search(r'<script>\s*\(function \(\) \{.*?</script>', idx, re.S).group(0)
 

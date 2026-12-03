@@ -172,3 +172,85 @@ body { background: var(--bg); letter-spacing: 0; }
 .site-footer { background: #1e1e1e; border-top: 4px solid var(--accent); }
 .site-footer .brand-wordmark { background: #fff; padding: .55rem .9rem; border-radius: 10px; width: fit-content; }
 @media (max-width: 480px) { .brand-sub { display: none; } .brand-logo-wm { height: 30px; } }
+
+/* ============================================================
+   هيدر وفوتر جديدان
+   ============================================================ */
+.topbar { background: var(--navy-1); color: rgba(255,255,255,.88); font-size: .8rem; }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 34px; }
+.topbar a { color: var(--accent); font-weight: 700; white-space: nowrap; }
+.topbar a:hover { text-decoration: underline; }
+.site-header { border-bottom: 1px solid var(--border); box-shadow: 0 4px 18px -12px rgba(15,57,102,.35); }
+.header-inner { min-height: 68px; }
+.main-nav { margin-inline: auto 0; gap: .15rem; }
+.nav-link { font-size: .95rem; padding: .5rem 1rem; border-radius: 8px; }
+.nav-link:hover { background: var(--accent-soft) !important; color: var(--navy-1); }
+.nav-link.active { color: var(--navy-1); background: transparent !important; }
+.nav-link.active::after { bottom: -1.2rem; height: 3px; inset-inline: 1rem; }
+.header-actions { gap: .6rem; }
+.btn-login { background: var(--navy-1); color: #fff; border-color: var(--navy-1); }
+.btn-login:hover { background: var(--navy-2); color: #fff; border-color: var(--navy-2); }
+.theme-toggle { border-radius: 50%; }
+.menu-toggle { border-radius: 10px; }
+
+.site-footer-pro { background: linear-gradient(180deg, #0f3966 0%, #0a2547 100%); color: rgba(255,255,255,.78); border-top: 4px solid var(--accent); padding-top: 0; }
+.footer-cta { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-top: -1px; padding: 2rem 2.25rem; margin-block: 2.5rem 2.5rem; background: linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; }
+.footer-cta h3 { color: #fff; font-size: 1.4rem; font-weight: 900; margin-bottom: .3rem; }
+.footer-cta p { color: rgba(255,255,255,.75); }
+.footer-cta-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.btn-ghost-light { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.5); }
+.btn-ghost-light:hover { background: #fff; color: var(--navy-1); }
+.site-footer-pro .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 2.5rem; padding-bottom: 2.25rem; }
+.site-footer-pro h4 { color: #fff; font-size: 1rem; font-weight: 800; margin-bottom: 1rem; padding-bottom: .6rem; position: relative; }
+.site-footer-pro h4::after { content: ""; position: absolute; inset-inline-start: 0; bottom: 0; width: 28px; height: 3px; background: var(--accent); border-radius: 3px; }
+.site-footer-pro .footer-about { color: rgba(255,255,255,.72); line-height: 1.9; margin: 1rem 0 1.1rem; max-width: 26rem; }
+.site-footer-pro .footer-links a { color: rgba(255,255,255,.78); }
+.site-footer-pro .footer-links a:hover { color: var(--accent); padding-inline-start: .25rem; }
+.site-footer-pro .footer-contact li { color: rgba(255,255,255,.78); }
+.site-footer-pro .footer-contact a { color: inherit; }
+.site-footer-pro .footer-contact a:hover { color: var(--accent); }
+.site-footer-pro .social-row a { background: rgba(255,255,255,.1); color: #fff; border-radius: 10px; }
+.site-footer-pro .social-row a:hover { background: var(--accent); color: #fff; }
+.site-footer-pro .footer-bottom { border-top: 1px solid rgba(255,255,255,.14); padding-block: 1.1rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; font-size: .85rem; color: rgba(255,255,255,.6); }
+.site-footer-pro .footer-bottom a { color: var(--accent); font-weight: 700; }
+.site-footer-pro .brand-wordmark { background: #fff; }
+
+/* ---------- التجاوب ---------- */
+@media (max-width: 1024px) {
+  .site-footer-pro .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .footer-brand { grid-column: 1 / -1; }
+  .nav-link { padding-inline: .7rem; }
+}
+@media (max-width: 991px) {
+  .main-nav { margin: 0; }
+  .nav-link.active::after { display: none; }
+  .nav-link.active { background: var(--accent-soft) !important; }
+  .site-header { backdrop-filter: none; }
+}
+@media (max-width: 640px) {
+  .topbar-inner span { display: none; }
+  .topbar-inner { justify-content: center; }
+  .footer-cta { padding: 1.4rem 1.2rem; text-align: center; justify-content: center; }
+  .footer-cta h3 { font-size: 1.2rem; }
+  .footer-cta-actions { width: 100%; }
+  .footer-cta-actions .btn { flex: 1 1 100%; }
+  .site-footer-pro .footer-grid { grid-template-columns: 1fr 1fr; gap: 1.75rem 1rem; }
+  .footer-brand, .site-footer-pro .footer-grid > div:last-child { grid-column: 1 / -1; }
+  .site-footer-pro .footer-bottom { flex-direction: column; text-align: center; align-items: center; }
+  .courses-grid { grid-template-columns: 1fr; }
+  .hero-search { flex-wrap: nowrap; }
+  .hero-search input { font-size: .95rem; }
+}
+@media (max-width: 400px) {
+  .container { padding-inline: .85rem; }
+  .hero-pro h1 { font-size: 1.75rem; }
+  .hero-pro .lead { font-size: 1rem; }
+  .hero-search .btn { padding-inline: .8rem; }
+  .header-actions .btn { padding-inline: .6rem; }
+  .brand-logo-wm { height: 28px; }
+}
+@media (min-width: 641px) and (max-width: 991px) {
+  .courses-grid { grid-template-columns: repeat(2, 1fr); }
+  .course-layout { grid-template-columns: 1fr; }
+  .course-sidebar { position: static; order: -1; }
+}
