@@ -255,3 +255,22 @@ body { background: var(--bg); letter-spacing: 0; }
   .course-sidebar { position: static; order: -1; }
 }
 @media (min-width: 641px) and (max-width: 991px) { .sidebar-thumb { max-height: 280px; overflow: hidden; } .sidebar-thumb img { width: 100%; height: 280px; object-fit: cover; } }
+
+/* ===== موشن جرافيك خلفية الهيرو (CSS/SVG خفيف) ===== */
+.hero-pro { position: relative; overflow: hidden; isolation: isolate; }
+.hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hero-bg svg { width: 100%; height: 100%; display: block; }
+.hb-flow { stroke: #fe8a02; stroke-width: 2; stroke-dasharray: 8 18; opacity: .35; animation: hb-dash 14s linear infinite; }
+.hb-flow.f2 { stroke: #fff; opacity: .16; animation-duration: 20s; animation-direction: reverse; }
+.hb-flow.f3 { stroke: #fff; opacity: .12; stroke-dasharray: 3 14; animation-duration: 26s; }
+@keyframes hb-dash { to { stroke-dashoffset: -520; } }
+.hb-s { fill: rgba(255,255,255,.07); animation: hb-float 9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.hb-s.o { fill: rgba(254,138,2,.22); }
+.hb-s.s2 { animation-delay: -2s; animation-duration: 11s; } .hb-s.s3 { animation-delay: -4s; } .hb-s.s4 { animation-delay: -6s; animation-duration: 12s; } .hb-s.s5 { animation-delay: -1s; animation-duration: 7s; } .hb-s.s6 { animation-delay: -3s; }
+@keyframes hb-float { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-16px) scale(1.06); } }
+.hb-i { fill: none; stroke: rgba(255,255,255,.5); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; animation: hb-bob 8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.hb-i.i1, .hb-i.i3 { stroke: rgba(254,138,2,.85); }
+.hb-i.i2 { animation-delay: -2s; } .hb-i.i3 { animation-delay: -4s; } .hb-i.i4 { animation-delay: -1s; } .hb-i.i5 { animation-delay: -5s; }
+@keyframes hb-bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(4deg); } }
+@media (max-width: 640px) { .hb-i.i2, .hb-i.i5, .hb-s.s6 { display: none; } .hb-flow { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .hb-flow, .hb-s, .hb-i { animation: none; } }
