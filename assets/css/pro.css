@@ -119,3 +119,4 @@ body { background: var(--bg); letter-spacing: 0; }
 .soon-inner .icon { color: var(--accent-dark); }
 .soon-inner h3 { font-size: 1.05rem; font-weight: 800; }
 .soon-inner p { color: var(--text-2); font-size: .88rem; line-height: 1.8; }
+@media (max-width: 480px) { .header-actions .btn-accent { display: none; } .brand-name { white-space: nowrap; max-width: none; } }
