@@ -1,0 +1,803 @@
+[
+ {
+  "lesson": 1,
+  "title": "ما هي منصة مستقل وكيف تعمل؟",
+  "passPercent": 50,
+  "questions": [
+   {
+    "id": "l1q1",
+    "type": "choice",
+    "prompt": "ما أطراف العمل الثلاثة على مستقل؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "صاحب المشروع والمستقل والمنصة"
+     },
+     {
+      "id": "option-2",
+      "text": "المستقل والمدرب والمنصة"
+     },
+     {
+      "id": "option-3",
+      "text": "صاحب المشروع والمصمم والبنك"
+     },
+     {
+      "id": "option-4",
+      "text": "المستقل والمستقل والمنصة"
+     }
+    ]
+   },
+   {
+    "id": "l1q2",
+    "type": "choice",
+    "prompt": "متى يُضاف مبلغ المشروع إلى رصيد المستقل؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "فور قبول العرض"
+     },
+     {
+      "id": "option-2",
+      "text": "بعد استلام صاحب المشروع للعمل وتأكيده"
+     },
+     {
+      "id": "option-3",
+      "text": "قبل بدء التنفيذ"
+     },
+     {
+      "id": "option-4",
+      "text": "بعد مرور سنة"
+     }
+    ]
+   },
+   {
+    "id": "l1q3",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: يودع صاحب المشروع المبلغ في المنصة قبل أن يبدأ المستقل العمل.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   },
+   {
+    "id": "l1q4",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: الاتفاق على الدفع خارج المنصة آمن ولا يؤثر على الحساب.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   }
+  ],
+  "correctByQuestionId": {
+   "l1q1": "option-1",
+   "l1q2": "option-2",
+   "l1q3": "true",
+   "l1q4": "false"
+  }
+ },
+ {
+  "lesson": 2,
+  "title": "إنشاء الحساب",
+  "passPercent": 50,
+  "questions": [
+   {
+    "id": "l2q1",
+    "type": "choice",
+    "prompt": "ما الحساب الذي تعمل به منصة مستقل؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "حساب حسوب الموحد"
+     },
+     {
+      "id": "option-2",
+      "text": "حساب فيسبوك"
+     },
+     {
+      "id": "option-3",
+      "text": "حساب جوجل فقط"
+     },
+     {
+      "id": "option-4",
+      "text": "لا تحتاج حساباً"
+     }
+    ]
+   },
+   {
+    "id": "l2q2",
+    "type": "choice",
+    "prompt": "ما الأنسب لاسمك وصورتك عند التسجيل؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "اسم مستعار وصورة رمزية"
+     },
+     {
+      "id": "option-2",
+      "text": "اسمك الحقيقي وصورة شخصية واضحة"
+     },
+     {
+      "id": "option-3",
+      "text": "اسم شركة وهمية"
+     },
+     {
+      "id": "option-4",
+      "text": "أي اسم تفضله"
+     }
+    ]
+   },
+   {
+    "id": "l2q3",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: يجب تأكيد البريد الإلكتروني ورقم الهاتف بعد التسجيل.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   },
+   {
+    "id": "l2q4",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: يمكنك فتح أكثر من حساب لنفس الشخص دون أي مشكلة.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   }
+  ],
+  "correctByQuestionId": {
+   "l2q1": "option-1",
+   "l2q2": "option-2",
+   "l2q3": "true",
+   "l2q4": "false"
+  }
+ },
+ {
+  "lesson": 3,
+  "title": "طلب الانضمام كمستقل",
+  "passPercent": 50,
+  "questions": [
+   {
+    "id": "l3q1",
+    "type": "choice",
+    "prompt": "ما الأجزاء الثلاثة لطلب الانضمام؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "بيانات شخصية ونماذج أعمال وإجابات عن أسئلة"
+     },
+     {
+      "id": "option-2",
+      "text": "صورة وسعر ومدة"
+     },
+     {
+      "id": "option-3",
+      "text": "شهادة وعرض وعقد"
+     },
+     {
+      "id": "option-4",
+      "text": "اسم وبريد وكلمة مرور"
+     }
+    ]
+   },
+   {
+    "id": "l3q2",
+    "type": "choice",
+    "prompt": "ماذا تفعل إن لم يُقبل طلبك؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "تفتح حساباً جديداً فوراً"
+     },
+     {
+      "id": "option-2",
+      "text": "تراجع الملاحظات وتحسّن بياناتك ونماذجك"
+     },
+     {
+      "id": "option-3",
+      "text": "تتجاهل الأمر"
+     },
+     {
+      "id": "option-4",
+      "text": "تنسخ طلب شخص آخر"
+     }
+    ]
+   },
+   {
+    "id": "l3q3",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: ينبغي أن تطابق بيانات الطلب بيانات حسابك وهويتك.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   },
+   {
+    "id": "l3q4",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: لا بأس بنسخ إجابات جاهزة من الإنترنت.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   }
+  ],
+  "correctByQuestionId": {
+   "l3q1": "option-1",
+   "l3q2": "option-2",
+   "l3q3": "true",
+   "l3q4": "false"
+  }
+ },
+ {
+  "lesson": 4,
+  "title": "بناء معرض الأعمال",
+  "passPercent": 50,
+  "questions": [
+   {
+    "id": "l4q1",
+    "type": "choice",
+    "prompt": "كم نموذجاً على الأقل توصي به المنصة في معرض الأعمال؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "نموذج واحد"
+     },
+     {
+      "id": "option-2",
+      "text": "ثلاثة نماذج"
+     },
+     {
+      "id": "option-3",
+      "text": "عشرة نماذج"
+     },
+     {
+      "id": "option-4",
+      "text": "لا يلزم"
+     }
+    ]
+   },
+   {
+    "id": "l4q2",
+    "type": "choice",
+    "prompt": "ما الأسئلة الأربعة لوصف كل نموذج؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "المشكلة، الحل، الأدوات، النتيجة"
+     },
+     {
+      "id": "option-2",
+      "text": "الاسم، العمر، البلد، الهاتف"
+     },
+     {
+      "id": "option-3",
+      "text": "السعر، المدة، الخصم، الضريبة"
+     },
+     {
+      "id": "option-4",
+      "text": "الشكل، اللون، الحجم، الخط"
+     }
+    ]
+   },
+   {
+    "id": "l4q3",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: الجودة أهم من عدد النماذج.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   },
+   {
+    "id": "l4q4",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: يجوز أن تنسب لنفسك عملاً نفّذه غيرك.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   }
+  ],
+  "correctByQuestionId": {
+   "l4q1": "option-2",
+   "l4q2": "option-1",
+   "l4q3": "true",
+   "l4q4": "false"
+  }
+ },
+ {
+  "lesson": 5,
+  "title": "الملف الشخصي والنبذة",
+  "passPercent": 50,
+  "questions": [
+   {
+    "id": "l5q1",
+    "type": "choice",
+    "prompt": "أي مسمى وظيفي أوضح؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "مصمم"
+     },
+     {
+      "id": "option-2",
+      "text": "مصمم شعارات"
+     },
+     {
+      "id": "option-3",
+      "text": "شخص يعمل في الإنترنت"
+     },
+     {
+      "id": "option-4",
+      "text": "مستقل"
+     }
+    ]
+   },
+   {
+    "id": "l5q2",
+    "type": "choice",
+    "prompt": "كم جملة تتكون منها النبذة القصيرة في الدرس؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "جملة واحدة"
+     },
+     {
+      "id": "option-2",
+      "text": "ثلاث جمل"
+     },
+     {
+      "id": "option-3",
+      "text": "عشر جمل"
+     },
+     {
+      "id": "option-4",
+      "text": "لا نبذة"
+     }
+    ]
+   },
+   {
+    "id": "l5q3",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: ينبغي إضافة خمس مهارات على الأقل مرتبطة بتخصصك.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   },
+   {
+    "id": "l5q4",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: المبالغة في النبذة تزيد ثقة العملاء.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   }
+  ],
+  "correctByQuestionId": {
+   "l5q1": "option-2",
+   "l5q2": "option-2",
+   "l5q3": "true",
+   "l5q4": "false"
+  }
+ },
+ {
+  "lesson": 6,
+  "title": "توثيق الهوية",
+  "passPercent": 50,
+  "questions": [
+   {
+    "id": "l6q1",
+    "type": "choice",
+    "prompt": "ماذا تمنحك عملية التوثيق؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "شارة هوية موثقة تزيد ثقة أصحاب المشاريع"
+     },
+     {
+      "id": "option-2",
+      "text": "مشاريع مجانية"
+     },
+     {
+      "id": "option-3",
+      "text": "رصيداً إضافياً"
+     },
+     {
+      "id": "option-4",
+      "text": "إعفاءً من العمولة"
+     }
+    ]
+   },
+   {
+    "id": "l6q2",
+    "type": "choice",
+    "prompt": "كيف ترفع وثائقك بأمان؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "من داخل المنصة الرسمية فقط"
+     },
+     {
+      "id": "option-2",
+      "text": "بإرسالها لأي شخص يطلبها"
+     },
+     {
+      "id": "option-3",
+      "text": "عبر روابط خارجية"
+     },
+     {
+      "id": "option-4",
+      "text": "على وسائل التواصل"
+     }
+    ]
+   },
+   {
+    "id": "l6q3",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: يجب أن تكون الوثيقة واضحة وسارية وتطابق بيانات الحساب.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   },
+   {
+    "id": "l6q4",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: يُفضل تعديل صورة الوثيقة وقصّها قبل رفعها.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   }
+  ],
+  "correctByQuestionId": {
+   "l6q1": "option-1",
+   "l6q2": "option-1",
+   "l6q3": "true",
+   "l6q4": "false"
+  }
+ },
+ {
+  "lesson": 7,
+  "title": "تصفح المشاريع واختيار المناسب",
+  "passPercent": 50,
+  "questions": [
+   {
+    "id": "l7q1",
+    "type": "choice",
+    "prompt": "ما الحد الأدنى لميزانية المشروع على المنصة بحسب الدرس؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "5 دولارات"
+     },
+     {
+      "id": "option-2",
+      "text": "25 دولاراً"
+     },
+     {
+      "id": "option-3",
+      "text": "100 دولار"
+     },
+     {
+      "id": "option-4",
+      "text": "لا حد أدنى"
+     }
+    ]
+   },
+   {
+    "id": "l7q2",
+    "type": "choice",
+    "prompt": "أي مما يلي علامة تستدعي الحذر؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "وصف واضح للمشروع"
+     },
+     {
+      "id": "option-2",
+      "text": "طلب التواصل أو الدفع خارج المنصة"
+     },
+     {
+      "id": "option-3",
+      "text": "ميزانية محددة"
+     },
+     {
+      "id": "option-4",
+      "text": "مدة معلومة"
+     }
+    ]
+   },
+   {
+    "id": "l7q3",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: اقرأ تفاصيل المشروع كاملة قبل تقديم العرض.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   },
+   {
+    "id": "l7q4",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: يكفي قراءة عنوان المشروع لتقديم عرض مناسب.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   }
+  ],
+  "correctByQuestionId": {
+   "l7q1": "option-2",
+   "l7q2": "option-2",
+   "l7q3": "true",
+   "l7q4": "false"
+  }
+ },
+ {
+  "lesson": 8,
+  "title": "أول عرض لك",
+  "passPercent": 50,
+  "questions": [
+   {
+    "id": "l8q1",
+    "type": "choice",
+    "prompt": "مم يتكون العرض؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "سعر ومدة ونص يشرح الخطة"
+     },
+     {
+      "id": "option-2",
+      "text": "صورة فقط"
+     },
+     {
+      "id": "option-3",
+      "text": "اسم فقط"
+     },
+     {
+      "id": "option-4",
+      "text": "رابط خارجي"
+     }
+    ]
+   },
+   {
+    "id": "l8q2",
+    "type": "choice",
+    "prompt": "كم عرضاً في الخطة المجانية كل ثلاثين يوماً بحسب الدرس؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "ثلاثة"
+     },
+     {
+      "id": "option-2",
+      "text": "عشرة"
+     },
+     {
+      "id": "option-3",
+      "text": "مئة"
+     },
+     {
+      "id": "option-4",
+      "text": "بلا حد"
+     }
+    ]
+   },
+   {
+    "id": "l8q3",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: يُنصح بتخفيض السعر كثيراً لمجرد الفوز بالمشروع.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   },
+   {
+    "id": "l8q4",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: المثال الموجود في الدرس للتوضيح ولا يُنسخ حرفياً.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   }
+  ],
+  "correctByQuestionId": {
+   "l8q1": "option-1",
+   "l8q2": "option-2",
+   "l8q3": "false",
+   "l8q4": "true"
+  }
+ },
+ {
+  "lesson": 9,
+  "title": "بعد قبول عرضك",
+  "passPercent": 50,
+  "questions": [
+   {
+    "id": "l9q1",
+    "type": "choice",
+    "prompt": "ماذا يحدث بعد قبول عرضك؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "يودع صاحب المشروع المبلغ في المنصة قبل التنفيذ"
+     },
+     {
+      "id": "option-2",
+      "text": "تُسلّم العمل قبل أي إيداع"
+     },
+     {
+      "id": "option-3",
+      "text": "يُلغى المشروع"
+     },
+     {
+      "id": "option-4",
+      "text": "تدفع أنت للمنصة"
+     }
+    ]
+   },
+   {
+    "id": "l9q2",
+    "type": "choice",
+    "prompt": "متى يُضاف المبلغ إلى رصيدك؟",
+    "options": [
+     {
+      "id": "option-1",
+      "text": "بعد التسليم وتأكيد صاحب المشروع للاستلام"
+     },
+     {
+      "id": "option-2",
+      "text": "قبل التسليم"
+     },
+     {
+      "id": "option-3",
+      "text": "بعد قبول العرض مباشرة"
+     },
+     {
+      "id": "option-4",
+      "text": "عند فتح المشروع"
+     }
+    ]
+   },
+   {
+    "id": "l9q3",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: يودع صاحب المشروع المبلغ قبل أن تبدأ التنفيذ.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   },
+   {
+    "id": "l9q4",
+    "type": "boolean",
+    "prompt": "صح أم خطأ: ستشرح الأكاديمية الأرباح والسحب بالتفصيل في كورسات قادمة.",
+    "options": [
+     {
+      "id": "true",
+      "text": "صح"
+     },
+     {
+      "id": "false",
+      "text": "خطأ"
+     }
+    ]
+   }
+  ],
+  "correctByQuestionId": {
+   "l9q1": "option-1",
+   "l9q2": "option-1",
+   "l9q3": "true",
+   "l9q4": "true"
+  }
+ }
+]
