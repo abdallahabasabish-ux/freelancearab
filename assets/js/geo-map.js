@@ -147,6 +147,12 @@ if (section) {
     renderLegend(maximum);
   }
 
+  /* إخفاء قسم المجتمع بالكامل عندما لا توجد إحصاءات حقيقية */
+  function hideCommunitySection() {
+    const community = document.getElementById('community');
+    if (community) community.style.display = 'none';
+  }
+
   function showPermissionMessage() {
     showMapMessage(
       'رفض Firestore قراءة الإحصاءات العامة. انشر قواعد Firestore الحالية لمشروع freelance-arab ثم أعد المحاولة.',
@@ -163,10 +169,13 @@ if (section) {
     showMapMessage('جارٍ تحميل خريطة العالم والإحصاءات…');
 
     try {
-      const snapshot = await getDoc(doc(db, 'publicStats', 'geoSubscribers'));
+      const snapshot = await Promise.race([
+        getDoc(doc(db, 'publicStats', 'geoSubscribers')),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('GEO_TIMEOUT')), 6000))
+      ]);
       if (!snapshot.exists()) {
         await renderMap([]);
-        showMapMessage('لا توجد إحصاءات منشورة بعد. ستظهر الخريطة الملونة بعد أول تحديث للبيانات.');
+        hideCommunitySection();
         return;
       }
 
@@ -185,9 +194,10 @@ if (section) {
         ? `آخر تحديث: ${new Intl.DateTimeFormat('ar-EG', { dateStyle: 'medium', timeStyle: 'short' }).format(updatedAt)}`
         : '';
 
-      if (!counts.length) showMapMessage('لا توجد بيانات دولة اختيارية ضمن الإحصاءات الحالية.');
+      if (!counts.length) hideCommunitySection();
       else mapStatus.hidden = true;
     } catch (error) {
+      if (error?.message === 'GEO_TIMEOUT') { hideCommunitySection(); return; }
       console.error('تعذر تحميل خريطة المشتركين وإحصاءاتها:', error);
       try {
         await renderMap([]);

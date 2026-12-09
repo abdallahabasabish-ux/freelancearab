@@ -274,3 +274,20 @@ body { background: var(--bg); letter-spacing: 0; }
 @keyframes hb-bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(4deg); } }
 @media (max-width: 640px) { .hb-i.i2, .hb-i.i5, .hb-s.s6 { display: none; } .hb-flow { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .hb-flow, .hb-s, .hb-i { animation: none; } }
+
+/* ---------- إصلاحات عرض الموبايل ---------- */
+@media (max-width: 991px) {
+  .hero-pro .hero-bg .hb-icons { display: none; }
+}
+@media (max-width: 640px) {
+  .hero-pro { padding-block: 2.25rem 2.5rem; }
+  .hero-pro .hero-bg .hb-icons { display: none; }
+  .hero-pro-text { position: relative; z-index: 2; }
+  .hero-pro .container { padding-inline: 1.6rem; }
+  .hero-pro h1 { font-size: clamp(1.3rem, 6vw, 1.9rem); line-height: 1.65; margin-bottom: .9rem; }
+  .hero-pro .lead { font-size: 1rem; line-height: 1.95; margin-bottom: 1.1rem; }
+  .hero-pro .hero-badge { margin-bottom: .9rem; font-size: .82rem; }
+  .hero-search { padding: .35rem; }
+  .hero-search .btn { min-height: 42px; padding-inline: 1.1rem; }
+  .hero-points { margin-top: 1rem; gap: .45rem 1rem; font-size: .88rem; }
+}
