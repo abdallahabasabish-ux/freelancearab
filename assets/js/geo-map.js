@@ -174,7 +174,6 @@ if (section) {
         new Promise((_, reject) => setTimeout(() => reject(new Error('GEO_TIMEOUT')), 6000))
       ]);
       if (!snapshot.exists()) {
-        await renderMap([]);
         hideCommunitySection();
         return;
       }
@@ -197,16 +196,9 @@ if (section) {
       if (!counts.length) hideCommunitySection();
       else mapStatus.hidden = true;
     } catch (error) {
-      if (error?.message === 'GEO_TIMEOUT') { hideCommunitySection(); return; }
+      /* أي فشل في تحميل الإحصاءات أو حدود الخريطة: نخفي القسم بدل عرض خريطة فاضية للزائر */
       console.error('تعذر تحميل خريطة المشتركين وإحصاءاتها:', error);
-      try {
-        await renderMap([]);
-      } catch (mapError) {
-        console.error('تعذر تحميل حدود خريطة العالم:', mapError);
-      }
-
-      if (error?.code === 'permission-denied') showPermissionMessage();
-      else showMapMessage('تعذر تحميل الخريطة أو الإحصاءات. تحقق من الاتصال ثم أعد المحاولة.', { error: true, retry: true });
+      hideCommunitySection();
     } finally {
       loading = false;
       section.setAttribute('aria-busy', 'false');
