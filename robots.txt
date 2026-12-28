@@ -9,5 +9,6 @@ Disallow: /lesson.html
 Disallow: /login.html
 Disallow: /register.html
 Disallow: /course.html
+Disallow: /search.html
 
 Sitemap: https://courses.freelancearab.com/sitemap.xml

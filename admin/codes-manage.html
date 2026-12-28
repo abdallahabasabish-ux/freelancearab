@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أكواد الخصم | لوحة الإدارة</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('afa-theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'dark' ? '#0a101f' : '#ffffff');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/app-v2.css">
+</head>
+<body>
+
+  <!-- أيقونات الصفحة مضمّنة عشان ما تتأثرش بكاش الأيقونات الخارجي -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2V2l-3 2-3-2-3 2-3-2-3 2z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  </svg>
+
+
+  <header class="site-header admin-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="/admin/index.html" class="brand">
+        <img src="/assets/icons/icon.svg" alt="" class="brand-logo" width="42" height="42">
+        <span class="brand-name">لوحة <b>الإدارة</b></span>
+        <span class="admin-tag">ADMIN</span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="تنقل الإدارة">
+        <a href="/admin/index.html" class="nav-link">نظرة عامة</a>
+        <a href="/admin/courses-manage.html" class="nav-link">الكورسات</a>
+        <a href="/admin/students-manage.html" class="nav-link">الطلاب</a>
+        <a href="/admin/codes-manage.html" class="nav-link active">أكواد الخصم</a>
+        <a href="/" class="nav-link">الموقع</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" data-theme-toggle aria-label="تبديل الوضع الليلي">
+          <svg class="icon i-sun" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-sun"></use></svg>
+          <svg class="icon i-moon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-moon"></use></svg>
+        </button>
+        <button class="icon-btn" data-logout aria-label="تسجيل الخروج" title="تسجيل الخروج">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-log-out"></use></svg>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="فتح القائمة">
+          <svg class="icon i-menu" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-menu"></use></svg>
+          <svg class="icon i-x" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-x"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-page">
+    <div class="container">
+
+      <div id="adminSkeleton">
+        <div class="skeleton" style="height:64px; border-radius:var(--radius); margin-bottom:1rem;"></div>
+        <div class="skeleton" style="height:90px; border-radius:var(--radius);"></div>
+        <div class="skeleton" style="height:90px; border-radius:var(--radius); margin-top:.75rem;"></div>
+      </div>
+
+      <div class="admin-error" id="deniedState" hidden>
+        <svg class="icon icon-xl" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-lock"></use></svg>
+        <h2>هذه الصفحة للإدارة فقط</h2>
+        <a href="/" class="btn btn-primary">العودة للموقع</a>
+      </div>
+
+      <div id="adminContent" hidden>
+
+        <div class="admin-page-head">
+          <div>
+            <h1>أكواد الخصم</h1>
+            <p>استخدامات الأكواد وأرقامها وأرصدتها، كلها من سجلات التسجيل نفسها.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="exportBtn">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-download"></use></svg>
+            تصدير CSV
+          </button>
+        </div>
+
+        <div class="demo-note" id="demoNote" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <span>وضع المعاينة: الأرقام دي تجريبية، والقراءة الحقيقية بتحصل بعد النشر وربط Firebase.</span>
+        </div>
+
+        <div class="stats-grid" style="margin-bottom:1.5rem;">
+          <div class="card stat-box">
+            <span class="stat-ico a"><svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg></span>
+            <div><div class="v" id="statCodes">0</div><div class="l">كود متاح</div></div>
+          </div>
+          <div class="card stat-box">
+            <span class="stat-ico b"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-users"></use></svg></span>
+            <div><div class="v" id="statUses">0</div><div class="l">مرة استخدام</div></div>
+          </div>
+          <div class="card stat-box">
+            <span class="stat-ico c"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-award"></use></svg></span>
+            <div><div class="v" id="statFree">0</div><div class="l">تسجيل مجاني بالكامل</div></div>
+          </div>
+          <div class="card stat-box">
+            <span class="stat-ico d"><svg class="icon" aria-hidden="true"><use href="#i-percent"></use></svg></span>
+            <div><div class="v" id="statDiscount">0</div><div class="l">إجمالي الخصومات (ج.م)</div></div>
+          </div>
+        </div>
+
+        <h2 class="admin-subhead">الأكواد</h2>
+        <div class="rows-stack" id="codesList"></div>
+        <div class="admin-empty" id="codesEmpty" hidden>
+          <svg class="icon icon-xl" aria-hidden="true"><use href="#i-tag"></use></svg>
+          <h3>مفيش أكواد لسه</h3>
+          <p>أول كود يتضاف في Firestore هيتعرض هنا مع رصيده.</p>
+        </div>
+
+        <h2 class="admin-subhead" style="margin-top:2rem;">آخر عمليات الاستخدام</h2>
+        <div class="list-toolbar">
+          <div class="search-box">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-search"></use></svg>
+            <input type="search" id="searchInput" class="input" placeholder="ابحث بالكود أو الكورس أو الطالب...">
+          </div>
+        </div>
+        <div class="rows-stack" id="redemptionsList"></div>
+        <div class="admin-empty" id="redemptionsEmpty" hidden>
+          <svg class="icon icon-xl" aria-hidden="true"><use href="#i-receipt"></use></svg>
+          <h3>مفيش استخدامات لسه</h3>
+          <p>أول ما حد يستخدم كود في التسجيل، السطر بتاعه يظهر هنا.</p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+  <script type="module" src="/assets/js/admin-codes.js"></script>
+</body>
+</html>

@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://courses.freelancearab.com/</loc><lastmod>2026-12-03</lastmod><priority>1.0</priority></url>
-  <url><loc>https://courses.freelancearab.com/courses.html</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
-  <url><loc>https://courses.freelancearab.com/course/photoshop-2026-basics/</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
-  <url><loc>https://courses.freelancearab.com/privacy-policy.html</loc><lastmod>2026-12-03</lastmod><priority>0.3</priority></url>
-  <url><loc>https://courses.freelancearab.com/terms.html</loc><lastmod>2026-12-03</lastmod><priority>0.3</priority></url>
-  <url><loc>https://courses.freelancearab.com/about.html</loc><lastmod>2026-12-03</lastmod><priority>0.3</priority></url>
-  <url><loc>https://courses.freelancearab.com/contact.html</loc><lastmod>2026-12-03</lastmod><priority>0.3</priority></url>
-  <url><loc>https://courses.freelancearab.com/verify.html</loc><lastmod>2026-12-03</lastmod><priority>0.4</priority></url>
+  <url><loc>https://courses.freelancearab.com/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://courses.freelancearab.com/courses.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://courses.freelancearab.com/paths/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://courses.freelancearab.com/roadmap.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://courses.freelancearab.com/instructors/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://courses.freelancearab.com/about.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://courses.freelancearab.com/faq.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://courses.freelancearab.com/contact.html</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://courses.freelancearab.com/verify.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://courses.freelancearab.com/terms.html</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://courses.freelancearab.com/privacy-policy.html</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://courses.freelancearab.com/cookie-policy.html</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://courses.freelancearab.com/refund-policy.html</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://courses.freelancearab.com/disclaimer.html</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://courses.freelancearab.com/course/mostaql-start/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://courses.freelancearab.com/category/start/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://courses.freelancearab.com/course/photoshop-2026-basics/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://courses.freelancearab.com/category/design/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://courses.freelancearab.com/paths/start/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://courses.freelancearab.com/paths/income/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://courses.freelancearab.com/paths/design/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://courses.freelancearab.com/paths/content-ai/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://courses.freelancearab.com/instructors/mostafa-makram/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://courses.freelancearab.com/instructors/arab-freelancer-team/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

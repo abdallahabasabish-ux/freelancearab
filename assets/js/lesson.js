@@ -68,6 +68,7 @@ async function main({ user, profile }) {
   S.completed = progress?.completedLessons || [];
 
   S.course = { ...course, id: courseId };
+  applyWatermark(user, profile);
 
   /* الدرس الحالي: الرابط ← آخر درس متابع ← أول درس */
   const wanted = new URLSearchParams(location.search).get('lesson');
@@ -223,6 +224,25 @@ function renderVideo(videoId) {
       events: { onReady: onVideoReady, onStateChange: onVideoStateChange }
     });
   });
+}
+
+function applyWatermark(user, profile) {
+  const frame = $('#videoFrame');
+  if (!frame || frame.querySelector('.afa-wm')) return;
+  const name = String(profile?.displayName || profile?.name || user.displayName || 'طالب').slice(0, 40);
+  const email = String(user.email || '').slice(0, 60);
+  const label = email ? name + ' · ' + email : name;
+  const wm = document.createElement('div');
+  wm.className = 'afa-wm';
+  wm.setAttribute('aria-hidden', 'true');
+  wm.innerHTML = '<span></span><span></span><span></span>';
+  Array.prototype.forEach.call(wm.children, (el) => { el.textContent = label; });
+  frame.appendChild(wm);
+  const note = document.createElement('p');
+  note.className = 'afa-wm-note';
+  note.textContent = 'الفيديو ده مرخّص لك شخصياً. اسمك وإيميلك ظاهرين على الشاشة، وأي إعادة نشر بتتتبع.';
+  frame.parentNode.insertBefore(note, frame.nextSibling);
+  frame.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 
 function onVideoStateChange(event) {

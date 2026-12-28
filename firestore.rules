@@ -75,9 +75,13 @@ service cloud.firestore {
       allow read:  if resource.data.status == 'published' || isAdmin();
       allow write: if isAdmin();
 
-      /* الدروس — isPublished حقل منسوخ من حالة الكورس (بدون get() لتوفير القراءات) */
+      /* الدروس — isPublished منسوخ، والكورسات المدفوعة تتطلب اشتراكاً فعّالاً */
       match /lessons/{lessonId} {
-        allow read:  if isAdmin() || (isSignedIn() && resource.data.isPublished == true);
+        allow read:  if isAdmin() || (isSignedIn() && resource.data.isPublished == true && (
+          get(/databases/$(database)/documents/courses/$(courseId)).data.get('price', 0) == 0 ||
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid)/enrollments/$(courseId)) &&
+           get(/databases/$(database)/documents/users/$(request.auth.uid)/enrollments/$(courseId)).data.status == 'active')
+        ));
         allow write: if isAdmin();
 
         match /quiz/{quizId} {
@@ -141,6 +145,70 @@ service cloud.firestore {
     match /stats/{docId} {
       allow read:  if true;
       allow write: if isAdmin();
+    }
+
+
+    /* ================= أكواد الخصم ================= */
+    /* القراءة بالمعرّف فقط (get) حتى يتحقق الطالب من كود يعرفه؛ القوائم ممنوعة.
+       استخدم أكواداً طويلة عشوائية (10 خانات فأكثر) لمنع التخمين. */
+    match /discountCodes/{code} {
+      allow get:    if true;
+      allow list:   if isAdmin();
+      allow create, delete: if isAdmin();
+      /* الاستخدام بيزوّد العداد مرة واحدة بس، وأي تعديل تاني للإدارة فقط */
+      allow update: if isAdmin() || (
+        isVerified() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedCount']) &&
+        request.resource.data.usedCount == resource.data.usedCount + 1
+      );
+    }
+
+    /* ================= الاشتراكات (داخل ملف الطالب) ================= */
+    match /users/{uid}/enrollments/{courseId} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if isVerified() && request.auth.uid == uid && (
+        /* مجاني أو بكود 100%: تفعيل مباشر */
+        (request.resource.data.status == 'active' && (
+          (request.resource.data.listPrice == 0 && request.resource.data.source == 'free') ||
+          (request.resource.data.percent == 100 &&
+           request.resource.data.source == 'code' &&
+           request.resource.data.code is string &&
+           exists(/databases/$(database)/documents/discountCodes/$(request.resource.data.code)) &&
+           /* الكود لازم يكون فعّال، ونسبته 100% فعلاً في قاعدة البيانات (مش في الواجهة) */
+           get(/databases/$(database)/documents/discountCodes/$(request.resource.data.code)).data.active == true &&
+           get(/databases/$(database)/documents/discountCodes/$(request.resource.data.code)).data.percent == 100 &&
+           /* نطاق الكود يغطي الكورس المطلوب */
+           (get(/databases/$(database)/documents/discountCodes/$(request.resource.data.code)).data.get('scope', 'all') == 'all' ||
+            (get(/databases/$(database)/documents/discountCodes/$(request.resource.data.code)).data.get('scope', []) is list &&
+             courseId in get(/databases/$(database)/documents/discountCodes/$(request.resource.data.code)).data.get('scope', []))) &&
+           /* ما يكونش منتهي */
+           (!get(/databases/$(database)/documents/discountCodes/$(request.resource.data.code)).data.keys().hasAny(['expiresAt']) ||
+            get(/databases/$(database)/documents/discountCodes/$(request.resource.data.code)).data.expiresAt > request.time) &&
+           /* الرصيد */
+           (get(/databases/$(database)/documents/discountCodes/$(request.resource.data.code)).data.maxUses == 0 ||
+            get(/databases/$(database)/documents/discountCodes/$(request.resource.data.code)).data.usedCount <
+            get(/databases/$(database)/documents/discountCodes/$(request.resource.data.code)).data.maxUses)
+          )
+        )) ||
+        /* خصم جزئي أو بدون كود: طلب معلّق لحد ما الدفع يتفعّل */
+        (request.resource.data.status == 'pending_payment' && request.resource.data.listPrice > 0)
+      ) &&
+        request.resource.data.keys().hasAll(['courseId','uid','status','source','code','percent','listPrice','total','currency','createdAt']) &&
+        request.resource.data.keys().hasOnly(['courseId','uid','status','source','code','percent','listPrice','total','currency','createdAt']) &&
+        request.resource.data.courseId == courseId &&
+        request.resource.data.uid == uid &&
+        request.resource.data.percent is int && request.resource.data.percent >= 0 && request.resource.data.percent <= 100 &&
+        request.resource.data.listPrice is int && request.resource.data.listPrice >= 0 &&
+        request.resource.data.total is int && request.resource.data.total >= 0 &&
+        request.resource.data.total <= request.resource.data.listPrice &&
+        request.resource.data.listPrice == get(/databases/$(database)/documents/courses/$(courseId)).data.get('price', 0) &&
+        request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    /* قائمة استخدامات الأكواد للإدارة (collection group) */
+    match /{path=**}/enrollments/{courseId} {
+      allow list: if isAdmin();
     }
 
     /* ================= منع أي وصول آخر ================= */

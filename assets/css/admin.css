@@ -192,3 +192,27 @@
   .lesson-row1 .input:first-child { min-width: 100%; }
   .quiz-question-type, .quiz-options { grid-template-columns: 1fr; }
 }
+
+/* ===== أكواد الخصم ===== */
+.admin-subhead { font-size: 1.05rem; font-weight: 900; margin: 0 0 .9rem; color: var(--text-1); }
+.demo-note {
+  display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; margin-bottom: 1.25rem;
+  border-radius: var(--radius); background: var(--info-soft); color: var(--info);
+  font-size: .88rem; font-weight: 700; line-height: 1.6;
+}
+.code-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800;
+  letter-spacing: .06em; background: var(--surface-2); border: 1px solid var(--border);
+  padding: .18rem .55rem; border-radius: 8px; direction: ltr; display: inline-block;
+}
+.row-card .row-title.code-line { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.tag-soft {
+  font-size: .72rem; font-weight: 800; padding: .15rem .5rem; border-radius: 999px;
+  background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border);
+}
+.tag-soft.ok   { background: var(--success-soft); color: var(--success); border-color: transparent; }
+.tag-soft.warn { background: var(--warning-soft, #fff4e0); color: var(--warning, #b26a00); border-color: transparent; }
+.tag-soft.off  { background: var(--surface-2); color: var(--text-3); }
+.bar-track { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; min-width: 90px; flex: 1; }
+.bar-fill  { height: 100%; border-radius: 999px; background: var(--accent); }
+.usage-line { display: flex; align-items: center; gap: .55rem; min-width: 180px; }

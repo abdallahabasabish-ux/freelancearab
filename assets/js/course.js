@@ -10,6 +10,10 @@ import {
 import { lazyImg } from './lazy.js';
 import { setPageSEO, setCourseJSONLD } from './seo.js';
 import { waitForAuth, initHeaderAuth } from './auth.js';
+import {
+  isPaid, priceOf, priceLabel, money, totals, validateCode, CODE_MESSAGES,
+  getEnrollment, hasAccess
+} from './pricing.js';
 
 const $ = (s) => document.querySelector(s);
 const toast = (m, t) => window.AFA?.toast(m, t);
@@ -49,6 +53,8 @@ async function main() {
   $('#skeletonView').hidden = true;
   $('#courseHero').hidden = false;
   $('#courseLayout').hidden = false;
+  const navRow = $('#courseNavRow');
+  if (navRow) navRow.hidden = false;
 }
 
 /* ============ SEO الديناميكي ============ */
@@ -129,22 +135,69 @@ function renderSidebar(course) {
 /* ============ زر البدء حسب حالة المستخدم ============ */
 async function setupCTA(course) {
   const btn = $('#ctaBtn');
-  const user = await waitForAuth().catch(() => null);
+  const priceEl = $('#coursePrice');
+  if (priceEl) priceEl.textContent = priceLabel(course);
 
-  if (user) {
+  const user = await waitForAuth().catch(() => null);
+  const existing = user ? await getEnrollment(user.uid, course.id) : null;
+
+  if (!isPaid(course) || hasAccess(course, existing)) {
     const firstLesson = course.outline?.[0]?.lessons?.[0]?.id;
-    btn.href = firstLesson
-      ? `/lesson.html?course=${course.id}&lesson=${firstLesson}`
-      : `/lesson.html?course=${course.id}`;
-    btn.innerHTML = `
-      ابدأ الكورس الآن
-      <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-play"></use></svg>`;
-  } else {
-    btn.href = '/register.html';
-    btn.innerHTML = `
-      أنشئ حساباً مجانياً وابدأ
-      <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-zap"></use></svg>`;
+    if (user) {
+      btn.href = firstLesson
+        ? `/lesson.html?course=${course.id}&lesson=${firstLesson}`
+        : `/lesson.html?course=${course.id}`;
+      btn.innerHTML = 'ابدأ الكورس الآن';
+    } else {
+      btn.href = '/register.html';
+      btn.innerHTML = 'أنشئ حساباً مجانياً وابدأ';
+    }
+    return;
   }
+
+  /* كورس مدفوع وغير مشترك: كارت الشراء + خانة الكود */
+  const form = $('#codeForm');
+  const note = $('#codeNote');
+  const checkoutURL = (code) => '/checkout.html?course=' + encodeURIComponent(course.id) +
+    (code ? '&code=' + encodeURIComponent(code) : '');
+
+  const setBtn = (total, code) => {
+    btn.href = checkoutURL(code);
+    btn.innerHTML = total === 0 ? 'أكمل التسجيل مجاناً' : 'اشترك في الكورس · ' + money(total);
+  };
+
+  setBtn(priceOf(course), '');
+  if (form) form.hidden = false;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const raw = $('#codeInput').value;
+    if (!raw.trim()) return;
+    const submit = form.querySelector('button');
+    submit.disabled = true;
+    try {
+      const res = await validateCode(raw, course);
+      note.hidden = false;
+      if (!res.ok) {
+        note.className = 'co-msg co-msg--err';
+        note.textContent = CODE_MESSAGES[res.reason] || 'الكود غير صحيح.';
+        setBtn(priceOf(course), '');
+        return;
+      }
+      const t = totals(priceOf(course), res.percent);
+      note.className = 'co-msg co-msg--ok';
+      note.textContent = 'قبل الخصم ' + money(t.list) + ' · الخصم ' + t.percent + '% (' +
+        money(t.discount) + ') · الإجمالي ' + money(t.total);
+      setBtn(t.total, res.code);
+    } catch (err) {
+      console.error(err);
+      note.hidden = false;
+      note.className = 'co-msg co-msg--err';
+      note.textContent = 'تعذر التحقق من الكود دلوقتي.';
+    } finally {
+      submit.disabled = false;
+    }
+  });
 }
 
 /* ============ المنهج ============ */

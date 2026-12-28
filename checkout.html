@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ⬇️ يُستبدل ديناميكياً ببيانات الكورس عبر seo.js -->
+  <title>إتمام الاشتراك | أكاديمية عرب فريلانسر</title>
+  <meta name="description" content="صفحة إتمام الاشتراك في كورسات أكاديمية عرب فريلانسر: راجع السعر، طبّق كود الخصم، وأكمل تسجيلك.">
+  <link rel="canonical" href="https://courses.freelancearab.com/checkout.html">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('afa-theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'dark' ? '#0a101f' : '#ffffff');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/courses.css">
+  <link rel="stylesheet" href="/assets/css/pro.css">
+  <link rel="stylesheet" href="/assets/css/app-v2.css">
+  <link rel="stylesheet" href="/assets/css/checkout.css">
+</head>
+<body>  <main>
+    <div class="container" id="coSkeleton" style="padding-block:2rem 3rem">
+      <div class="skeleton" style="height:150px;border-radius:var(--radius-lg);margin-bottom:1.4rem"></div>
+      <div class="skeleton" style="height:260px;border-radius:var(--radius-lg)"></div>
+    </div>
+
+    <div class="container" id="coWrap" hidden>
+      <nav class="breadcrumb" aria-label="مسار التنقل" style="padding-top:14px">
+        <a href="/">الرئيسية</a><span class="sep">/</span>
+        <a href="/courses.html">الكورسات</a><span class="sep">/</span>
+        <span class="current" id="coCrumb">إتمام الاشتراك</span>
+      </nav>
+
+      <div class="co-wrap">
+        <div>
+          <div class="co-demo" id="coDemo" hidden>وضع تجريبي للمعاينة: البيانات هنا وهمية (كورس مدفوع وأكواد جاهزة) عشان تشوف الشكل قبل تحديد الأسعار.</div>
+
+          <section class="co-card">
+            <div class="co-course">
+              <img id="coThumb" alt="" width="640" height="360">
+              <div>
+                <h2 id="coTitle">…</h2>
+                <div class="co-meta" id="coMeta"></div>
+              </div>
+            </div>
+
+            <div class="co-code">
+              <label for="coCode">عندك كود خصم؟</label>
+              <div class="co-code__row">
+                <input id="coCode" type="text" inputmode="latin" autocomplete="off" placeholder="اكتب الكود هنا">
+                <button class="btn btn-outline" id="coApply" type="button">تطبيق</button>
+              </div>
+              <p class="co-msg" id="coMsg" hidden></p>
+            </div>
+
+            <div class="co-totals" id="coTotals">
+              <div><span>سعر الكورس</span><b id="coList">—</b></div>
+              <div id="coDiscRow" hidden><span>الخصم <span id="coPct"></span></span><b class="co-disc" id="coDisc">—</b></div>
+              <div class="co-total"><span>الإجمالي</span><b id="coTotal">—</b></div>
+            </div>
+          </section>
+
+          <section class="co-card" style="margin-top:16px" id="coDone" hidden>
+            <h3 style="margin:0 0 8px">تم تسجيلك في الكورس</h3>
+            <p style="margin:0 0 14px;color:var(--ink-3)">الكورس مفتوح لك بالكامل، والشهادة بتصدر بعد إكمال الدروس والاختبارات.</p>
+            <a class="btn btn-accent" id="coStart" href="#">ابدأ الكورس الآن</a>
+          </section>
+        </div>
+
+        <aside class="co-side">
+          <div class="co-card co-pay">
+            <h3>طريقة الدفع</h3>
+            <p id="coPayNote">…</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-shield-check"></use></svg> بياناتك محفوظة ومش بنشاركها</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-award"></use></svg> شهادة إتمام برقم تحقق</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-refresh"></use></svg> استرداد حسب سياسة الاسترداد</li>
+            </ul>
+            <a class="btn btn-accent btn-lg btn-block" id="coCta" href="#">…</a>
+            <div class="co-trust">
+              <a href="/refund-policy.html">سياسة الاسترداد</a>
+              <a href="/terms.html">الشروط</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="container error-state" id="coError" hidden style="padding-block:5rem">
+      <svg class="icon icon-xl" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-alert"></use></svg>
+      <h2>الكورس غير متوفر</h2>
+      <p>الرابط غير صحيح أو الكورس اتشال.</p>
+      <a href="/courses.html" class="btn btn-primary">تصفح الكورسات</a>
+    </div>
+  </main>
+
+
+  <footer class="site-footer site-footer-pro">
+    <div class="container">
+      <div class="footer-cta">
+        <div>
+          <h3>جاهز تبدأ رحلتك في العمل الحر؟</h3>
+          <p>سجّل حسابك المجاني وابدأ أول كورس النهاردة، وخد شهادة إتمام موثقة.</p>
+        </div>
+        <div class="footer-cta-actions">
+          <a href="/register.html" class="btn btn-accent btn-lg">أنشئ حسابك المجاني</a>
+          <a href="/courses.html" class="btn btn-ghost-light btn-lg">استعرض الكورسات</a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="brand brand-wordmark" aria-label="أكاديمية عرب فريلانسر"><img src="/assets/icons/arab-freelance-logo.svg" alt="Arab Freelance" class="brand-logo-wm" width="120" height="36"><span class="brand-sub">الأكاديمية</span></a>
+          <p class="footer-about">منصة تعليمية عربية مجانية لتأهيل الشباب العربي لسوق العمل الحر بمهارات حقيقية وشهادات موثقة، من مجتمع عرب فريلانسر.</p>
+          <div class="social-row">
+            <a href="https://www.facebook.com/freelancearab" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك"><svg class="icon icon-fill" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-facebook"></use></svg></a>
+            <a href="https://www.x.com/freelancearab" target="_blank" rel="noopener noreferrer" aria-label="إكس"><svg class="icon icon-fill" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-x-social"></use></svg></a>
+            <a href="https://www.linkedin.com/company/freelancearab" target="_blank" rel="noopener noreferrer" aria-label="لينكدإن"><svg class="icon icon-fill" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-linkedin"></use></svg></a>
+            <a href="https://www.youtube.com/@freelancearab" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب"><svg class="icon icon-fill" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-youtube"></use></svg></a>
+          </div>
+        </div>
+
+        <div>
+          <h4>الأكاديمية</h4>
+          <ul class="footer-links">
+            <li><a href="/">الرئيسية</a></li>
+            <li><a href="/courses.html">الكورسات</a></li>
+            <li><a href="/dashboard.html">لوحة الطالب</a></li>
+            <li><a href="/verify.html">التحقق من شهادة</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>عن المنصة</h4>
+          <ul class="footer-links">
+            <li><a href="/about.html">من نحن</a></li>
+            <li><a href="/contact.html">اتصل بنا</a></li>
+            <li><a href="/privacy-policy.html">سياسة الخصوصية</a></li>
+            <li><a href="/terms.html">شروط الاستخدام</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>تواصل معنا</h4>
+          <ul class="footer-contact">
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-mail"></use></svg><a href="mailto:freelancearab@hotmail.com" dir="ltr">freelancearab@hotmail.com</a></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-map-pin"></use></svg><span>مصر، مرسى مطروح</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-globe"></use></svg><a href="https://www.freelancearab.com" target="_blank" rel="noopener noreferrer">مدونة عرب فريلانسر</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year></span> أكاديمية عرب فريلانسر. جميع الحقوق محفوظة.</p>
+        <p>جزء من <a href="https://www.freelancearab.com" target="_blank" rel="noopener noreferrer">عرب فريلانسر</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+  <script type="module" src="/assets/js/checkout.js"></script>
+</body>
+</html>

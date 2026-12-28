@@ -23,12 +23,11 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/courses.css">
   <link rel="stylesheet" href="/assets/css/pro.css">
+  <link rel="stylesheet" href="/assets/css/app-v2.css">
+  <link rel="stylesheet" href="/assets/css/checkout.css">
 </head>
 <body>
 
@@ -76,6 +75,18 @@
       </div>
     </div>
 
+
+    <!-- ====== ستيبر المسار (تخطيط E) ====== -->
+    <div class="v-wrap" style="padding-top:18px">
+      <div class="v-small v-muted" style="margin-bottom:10px">مسار: ابدأ العمل الحر / الخطوة 2 من 4</div>
+      <div class="Le-stepper">
+        <div class="Le-step"><div class="Le-step__n">1</div><h3><svg class="v-ico" aria-hidden="true"><use href="/assets/icons/sprite-v2.svg#i-rocket"></use></svg> اختار مجالك</h3><p>اعرف المجال اللي يناسبك وابدأ منه.</p></div>
+        <div class="Le-step Le-step--now"><div class="Le-step__n">2</div><h3><svg class="v-ico" aria-hidden="true"><use href="/assets/icons/sprite-v2.svg#i-book"></use></svg> اتعلّم الأساسيات</h3><p>دروس مرتبة من الصفر، خطوة بخطوة.</p></div>
+        <div class="Le-step"><div class="Le-step__n">3</div><h3><svg class="v-ico" aria-hidden="true"><use href="/assets/icons/sprite-v2.svg#i-briefcase"></use></svg> جهّز ملفك وأعمالك</h3><p>معرض أعمال وبروفايل يخلي العميل يثق فيك.</p></div>
+        <div class="Le-step"><div class="Le-step__n">4</div><h3><svg class="v-ico" aria-hidden="true"><use href="/assets/icons/sprite-v2.svg#i-wallet"></use></svg> ابدأ تكسب</h3><p>أول عرض، أول مشروع، وأول تحويل.</p></div>
+      </div>
+    </div>
+
     <!-- ====== ترويسة الكورس ====== -->
     <section class="course-hero" id="courseHero" hidden>
       <div class="container">
@@ -86,13 +97,14 @@
           <span class="sep">/</span>
           <span class="current" id="crumbTitle">…</span>
         </nav>
+        <span class="Le-stage__badge">الخطوة 2 من 4</span>
         <h1 id="courseTitle"></h1>
         <div class="hero-meta" id="heroMeta"></div>
       </div>
     </section>
 
     <!-- ====== المحتوى ====== -->
-    <div class="container course-layout" id="courseLayout" hidden>
+    <div class="container course-layout Le-course" id="courseLayout" hidden>
 
       <div class="course-main">
         <section class="card about-card">
@@ -119,8 +131,13 @@
             <svg class="icon icon-xl" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-graduation-cap"></use></svg>
           </div>
           <div class="sidebar-body">
-            <span class="price-tag">مجاني 100%</span>
+            <span class="price-tag" id="coursePrice">مجاني</span>
             <a id="ctaBtn" class="btn btn-accent btn-lg btn-block" href="#">جارٍ التحميل…</a>
+            <form id="codeForm" class="co-code__row" hidden style="margin-top:10px">
+              <input id="codeInput" type="text" autocomplete="off" placeholder="عندك كود خصم؟" aria-label="كود الخصم">
+              <button class="btn btn-outline btn-sm" type="submit">تطبيق</button>
+            </form>
+            <p id="codeNote" class="co-msg" hidden></p>
             <ul class="sidebar-stats" id="sidebarStats"></ul>
             <div class="sidebar-note">
               <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-award"></use></svg>
@@ -140,6 +157,21 @@
           </div>
         </div>
       </aside>
+    </div>
+
+    <div class="container" id="courseNavRow" hidden>
+      <div class="Le-navrow">
+        <a href="/courses.html"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-left"></use></svg> كل الكورسات</a>
+        <a href="/roadmap.html">الخطوة 3: جهّز ملفك وأعمالك <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-left"></use></svg></a>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="Le-cert" style="margin-block:26px 36px">
+        <div><h2><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-award"></use></svg> شهادة إتمام برقم تحقق</h2>
+        <p>خلّص الدروس والاختبارات وتاخد شهادة برقم فريد، وأي جهة تقدر تتأكد منها من صفحة التحقق.</p></div>
+        <a class="btn btn-accent btn-lg" href="/verify.html">صفحة التحقق</a>
+      </div>
     </div>
 
     <!-- ====== كورس غير موجود ====== -->

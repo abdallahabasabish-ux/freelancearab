@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="ابنِ بورتفوليو وموقعك الشخصي">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2350"/><stop offset="1" stop-color="#f5821f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+      <stop offset="0" stop-color="#f5821f" stop-opacity="0.35"/><stop offset="1" stop-color="#f5821f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#g)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <g opacity="0.10" stroke="#fff" stroke-width="1.5" fill="none">
+    <circle cx="1080" cy="90" r="150"/><circle cx="1080" cy="90" r="230"/>
+    <circle cx="120" cy="620" r="120"/>
+  </g>
+  <text x="600" y="150" text-anchor="middle" font-family="IBM Plex Sans Arabic,Tahoma,sans-serif" font-size="26" font-weight="600" fill="#f5821f" letter-spacing="2">قيد الإعداد</text>
+  <text x="600" y="250" text-anchor="middle" font-family="IBM Plex Sans Arabic,Tahoma,sans-serif" font-size="52" font-weight="700" fill="#ffffff">ابنِ بورتفوليو وموقعك</text><text x="600" y="312" text-anchor="middle" font-family="IBM Plex Sans Arabic,Tahoma,sans-serif" font-size="52" font-weight="700" fill="#ffffff">الشخصي</text>
+  <text x="600" y="560" text-anchor="middle" font-family="IBM Plex Sans Arabic,Tahoma,sans-serif" font-size="26" font-weight="500" fill="#ffffff" opacity="0.75">أكاديمية عرب فريلانسر</text>
+</svg>
