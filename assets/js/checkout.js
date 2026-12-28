@@ -36,7 +36,10 @@ const DEMO_COURSE = {
   if (!course && isDemo()) course = DEMO_COURSE;
   if (!course) return showError();
 
-  user = await waitForAuth().catch(() => null);
+  user = await Promise.race([
+    waitForAuth().catch(() => null),
+    new Promise((r) => setTimeout(() => r(null), 4000))
+  ]);
 
   renderSummary();
 
