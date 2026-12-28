@@ -401,3 +401,13 @@ input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
 .vr-actions .btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:var(--r-full);border:1px solid var(--line-2);font-size:.84rem;font-weight:700;background:var(--surface)}
 .vr-actions .btn-ghost{background:transparent}
 .vr-actions .icon{width:16px;height:16px}
+
+/* ---------- خصم 100% ---------- */
+.v-price--promo{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.9rem}
+.v-price--promo s{color:var(--ink-3);font-weight:600}
+.v-price--promo b{color:var(--ok);font-weight:800}
+.v-course__badge--promo{background:var(--accent);color:#1b1203;font-weight:800;margin-inline-start:6px}
+.v-buycard__old{font-size:1.05rem;color:var(--ink-3);text-decoration:line-through;font-weight:700;margin-inline-end:8px}
+.v-buycard__price{flex-wrap:wrap;row-gap:4px}
+.v-buycard__price .v-buycard__old{font-size:1.05rem;color:var(--ink-3);text-decoration:line-through;font-weight:700}
+.v-buycard__price span{flex-basis:100%;font-size:.8rem;color:var(--ok);font-weight:700}
