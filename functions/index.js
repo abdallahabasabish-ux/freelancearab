@@ -137,3 +137,9 @@ exports.refreshSubscriberGeoStats = onSchedule({
     updatedAt: FieldValue.serverTimestamp()
   });
 });
+
+// PayPal (live) — انظر paypal.js
+const paypal = require('./paypal');
+exports.paypalCreateOrder = paypal.paypalCreateOrder;
+exports.paypalCaptureOrder = paypal.paypalCaptureOrder;
+exports.paypalWebhook = paypal.paypalWebhook;
