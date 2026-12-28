@@ -41,7 +41,7 @@ const DEMO_COURSE = {
   renderSummary();
 
   const existing = user ? await getEnrollment(user.uid, course.id) : null;
-  if (hasAccess(course, existing)) return renderDone(course);
+  if (user && hasAccess(course, existing)) return renderDone(course);
 
   if (isPaid(course) && startCode) {
     $('#coCode').value = startCode;
@@ -89,7 +89,7 @@ function updateTotals(percent) {
   } else {
     discRow.hidden = true;
   }
-  $('#coTotal').textContent = money(t.total);
+  $('#coTotal').textContent = isPaid(course) ? money(t.total) : 'مجاني';
   return t;
 }
 
