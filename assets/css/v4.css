@@ -283,6 +283,114 @@ body.v4-hdr-up .site-header{transform:translateY(0)}
   .v-grid:has(> .v-course:only-child) > .v-course .v-course__desc{font-size:.92rem}
 }
 
+
+/* ---------- 12) الدخول والتسجيل: تطبيق مش كارت ---------- */
+.auth-main{
+  background:var(--v3-bg) !important;
+  padding:0 !important;
+  display:block !important;
+  min-height:calc(100dvh - var(--v3-header-h));
+}
+.auth-shell{
+  width:100% !important;
+  max-width:none !important;
+  display:grid !important;
+  grid-template-columns:1.02fr 1fr;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  overflow:visible !important;
+  min-height:calc(100dvh - var(--v3-header-h));
+}
+.auth-visual{border-radius:0 !important}
+.auth-form-panel{
+  padding:clamp(26px,5vw,72px) clamp(20px,4vw,64px) !important;
+  align-items:center;
+  justify-content:center;
+}
+.auth-card{
+  max-width:440px !important;
+  margin:0 auto;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.auth-title{font-size:clamp(1.5rem,2.6vw,1.9rem) !important;margin-bottom:.35rem}
+.auth-sub{margin-bottom:clamp(1.4rem,3vw,2rem) !important}
+.auth-card .field{margin-bottom:1.4rem}
+.auth-card .label{
+  font-size:.8rem;font-weight:800;letter-spacing:.2px;
+  color:var(--v3-ink-3);margin-bottom:.55rem;display:block;
+}
+.auth-card .input{
+  width:100%;min-height:52px;
+  border:0 !important;
+  border-bottom:1px solid var(--v3-line-2) !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  padding:10px 0 !important;
+  font-size:1rem;
+  transition:border-color 160ms var(--v3-ease-soft);
+}
+.auth-card .input:focus{
+  border-bottom-color:var(--v3-navy-600) !important;
+  box-shadow:none !important;outline:none;
+}
+[data-theme="dark"] .auth-card .input{border-bottom-color:#2a3b5c !important}
+[data-theme="dark"] .auth-card .input:focus{border-bottom-color:#7ea6ff !important}
+.auth-card .input::placeholder{color:var(--v3-ink-3);opacity:.75}
+[data-theme="dark"] .auth-card .input::placeholder{color:#8595af;opacity:1}
+.auth-main{background:var(--v3-bg) !important}
+
+/* أيقونات جوه الحقول: مش محتاجينها في الشكل المسطّح */
+.auth-card .input-icon-wrap .icon,
+.auth-card .input-icon-wrap svg:not(.spinner){display:none !important}
+.auth-card .pw-wrap{position:relative}
+.auth-card .pw-toggle{
+  position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);
+  background:transparent;border:0;color:var(--v3-ink-3);padding:8px;cursor:pointer;
+}
+.auth-card .btn,.auth-card .v-btn,
+.auth-card .btn-block{
+  width:100% !important;
+  min-height:52px !important;
+  border-radius:12px !important;
+  font-size:1rem;
+}
+.auth-card .divider{margin-block:1.5rem !important}
+.auth-card .btn-google{
+  border:1px solid var(--v3-line-2) !important;
+  background:transparent !important;
+  border-radius:12px !important;
+  min-height:52px;
+}
+.auth-card .btn-google:hover{background:var(--v3-bg-soft) !important}
+[data-theme="dark"] .auth-card .btn-google:hover{background:#0e1a2f !important}
+.auth-card .btn-ghost{background:transparent;border:0;padding:0;min-height:auto}
+.auth-card .field .btn-ghost{color:var(--v3-navy-700);font-weight:800}
+[data-theme="dark"] .auth-card .field .btn-ghost{color:#9dbcff}
+.auth-alt{font-size:.9rem;color:var(--v3-ink-2);margin-top:1.5rem}
+
+.auth-card .btn-google{box-shadow:none !important}
+.auth-card .btn{box-shadow:none !important}
+.auth-card .btn-primary,.auth-card .v-btn--primary{box-shadow:none !important}
+.auth-card .pw-wrap .input{padding-inline-start:2.6rem !important;padding-inline-end:.4rem !important}
+.auth-card .auth-title,.auth-card .auth-sub{text-align:start}
+@media (max-width:900px){
+  .auth-card .auth-title,.auth-card .auth-sub{text-align:center}
+}
+
+@media (max-width:900px){
+  .auth-shell{grid-template-columns:1fr !important;min-height:0}
+  .auth-visual{border-radius:0 !important;padding:22px 20px !important}
+  .auth-visual h1{font-size:1.1rem !important}
+  .auth-form-panel{padding:26px 20px 40px !important}
+  .auth-card{max-width:100% !important}
+}
+
 /* ---------- 9) تقليل الحركة ---------- */
 @media (prefers-reduced-motion:reduce){
   .v-header,.auth-header{transition:none}
