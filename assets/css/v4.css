@@ -210,6 +210,21 @@ body.v4-hdr-up .site-header{transform:translateY(0)}
 [data-theme="dark"] .v4-lesson__tag{color:#f7c489}
 .v4-lesson[aria-disabled="true"]{cursor:not-allowed;opacity:.7}
 
+/* على الديسكتوب: العمود الجانبي أوسع، والعنوان واخده السطر كله والميتا تحته */
+@media (min-width:901px){
+  .v4-learn{grid-template-columns:minmax(0,1fr) 320px}
+  .v4-learn__side{min-width:320px}
+  .v4-lesson{
+    display:grid;grid-template-columns:24px minmax(0,1fr);
+    column-gap:10px;row-gap:1px;align-items:center;
+    padding:11px 12px;
+  }
+  .v4-lesson .v-num{width:24px;height:24px;font-size:.76rem;grid-column:1;grid-row:1}
+  .v4-lesson__t{grid-column:2;grid-row:1;font-size:.9rem;line-height:1.45;white-space:nowrap}
+  .v4-lesson__meta{grid-column:2;grid-row:2;font-size:.7rem;color:var(--v3-ink-3);white-space:nowrap}
+  .v4-lesson__tag{grid-column:2;grid-row:2;justify-self:start}
+}
+
 /* الاختبار */
 .v4-quiz{
   margin-top:14px;padding:clamp(14px,2.4vw,20px);
