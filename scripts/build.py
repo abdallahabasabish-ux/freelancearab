@@ -7,12 +7,26 @@ SITE = 'https://courses.freelancearab.com'
 NAME = 'أكاديمية عرب فريلانسر'
 EMAIL = 'freelancearab@hotmail.com'
 SLUG_OVERRIDE = {}
+
+# استبعاد دائم: كورس «أساسيات أدوبي فوتوشوب 2026» (المدرّب مصطفى مكرم) اتشال من الموقع
+# بطلب صاحب الموقع (عبدالله، 1 يناير 2027). الاستبعاد هنا بيمنع رجوعه في أي build جاي
+# حتى لو لسه status=published في Firestore. للرجوع: شيل الـdoc id من المجموعة دي.
+EXCLUDE_COURSE_IDS = {'5PyqpJeTRQ5JlTV7sXw1'}
+EXCLUDE_SLUGS = {'photoshop-2026-basics'}
+
+# صفحات كورسات مكتوبة يدويًا (مش من القالب) — الـbuild ميعيدش توليدها عشان ميمسحش شغل مخصص.
+# كورس «ابدأ على مستقل» عنده مشغّل دروس واختبارات مبنية يدويًا في course/mostaql-start/.
+HANDMADE_SLUGS = {'mostaql-start'}
+# علامة الصفحة المكتوبة يدويًا: لو الصفحة الموجودة فيها العلامة دي، الـbuild ميكتبش عليها.
+HANDMADE_MARK = 'data-v4-course'
 TODAY = datetime.date.today().isoformat()
 esc = html.escape
 
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
-HEADER = re.search(r'  <div class="topbar">.*?</div></div>\n', idx, re.S).group(0) + re.search(r'  <header class="site-header".*?</header>', idx, re.S).group(0)
-FOOTER = re.search(r'  <footer class="site-footer[^"]*">.*?</footer>', idx, re.S).group(0)
+_TOPBAR = re.search(r'<div class="v?-?topbar">.*?</div></div>', idx, re.S)
+_HEADER = re.search(r'<header class="(?:v-header|site-header)[^"]*">.*?</header>', idx, re.S)
+HEADER = (_TOPBAR.group(0) if _TOPBAR else '') + (_HEADER.group(0) if _HEADER else '')
+FOOTER = re.search(r'<footer class="(?:v-footer|site-footer)[^"]*">.*?</footer>', idx, re.S).group(0)
 HEADER = HEADER.replace('nav-link active', 'nav-link')
 HEAD_THEME = re.search(r'<script>\s*\(function \(\) \{.*?</script>', idx, re.S).group(0)
 
@@ -156,14 +170,22 @@ def fetch_courses():
 
 LEVELS = {'beginner': 'مبتدئ', 'intermediate': 'متوسط', 'advanced': 'متقدم'}
 courses = fetch_courses()
+courses = [c for c in courses
+           if c['id'] not in EXCLUDE_COURSE_IDS
+           and SLUG_OVERRIDE.get(c['id'], c['id']) not in EXCLUDE_SLUGS]
+GENERATED_COURSES = [c for c in courses if SLUG_OVERRIDE.get(c['id'], c['id']) not in HANDMADE_SLUGS]
 slugs = {c['id']: SLUG_OVERRIDE.get(c['id'], c['id']) for c in courses}
 (ROOT / 'assets/js/course-slugs.js').write_text(
     '/* مولَّد بواسطة scripts/build.py — لا تعدّله يدوياً */\nexport const SLUGS = ' + json.dumps(slugs) + ';\n'
     'export const courseHref = (id) => slugs(id);\nfunction slugs(id) { return SLUGS[id] ? `/course/${SLUGS[id]}/` : `/course.html?id=${id}`; }\n', encoding='utf-8')
 
 tmpl = (ROOT / 'course.html').read_text(encoding='utf-8')
-for c in courses:
+for c in GENERATED_COURSES:
     slug = slugs[c['id']]
+    _target = ROOT / 'course' / slug / 'index.html'
+    if _target.exists() and HANDMADE_MARK in _target.read_text(encoding='utf-8'):
+        print(f'skip handmade: course/{slug}/')
+        continue
     url = f'{SITE}/course/{slug}/'
     title = f"{c['title']} | {NAME}"
     desc = (c.get('shortDesc') or c.get('description') or '')[:155]
