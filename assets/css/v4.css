@@ -145,29 +145,42 @@ body.v4-hdr-up .site-header{transform:translateY(0)}
 @keyframes v4pulse{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
 .afa-loadmore{display:none !important}
 
-/* ---------- 7) مشغّل الدروس + الاختبار ---------- */
-.v4-player{
-  margin:0 0 clamp(18px,3vw,26px);
-  border-radius:var(--v3-r-lg);
-  overflow:hidden;
-  background:#0a1220;
-  scroll-margin-top:calc(var(--v3-header-h) + 16px);
+/* ---------- 7) صفحة الدرس: تخطيط زي المنصات ---------- */
+.v4-learn{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 320px;
+  gap:clamp(18px,2.6vw,34px);
+  align-items:start;
+  margin-top:6px;
 }
+.v4-learn__main{min-width:0}
+.v4-learn__side{
+  position:sticky;
+  top:calc(var(--v3-header-h) + 12px);
+  max-height:calc(100dvh - var(--v3-header-h) - 24px);
+  overflow:auto;
+  padding:2px;
+  scrollbar-width:thin;
+}
+.v4-side-h{
+  margin:0 0 10px;font-size:.82rem;font-weight:800;letter-spacing:.3px;
+  color:var(--v3-ink-3);text-transform:uppercase;
+}
+.v4-side-h .v-small{text-transform:none;letter-spacing:0;font-weight:700}
+
+/* الفيديو: بعرض العمود كله، 16:9، من غير حدود ولا هوامش */
+.v4-player{margin:0;padding:0;background:transparent;border:0;border-radius:0;overflow:visible}
 .v4-player[hidden]{display:none}
-.v4-player__frame{position:relative;aspect-ratio:16/9;background:#0a1220}
-.v4-player__frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.v4-player__bar{
-  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-  padding:12px 14px;background:var(--v3-bg-soft);
-  border-top:1px solid var(--v3-line);
+.v4-player__frame{
+  position:relative;width:100%;aspect-ratio:16/9;background:#0a1220;overflow:hidden;
 }
-[data-theme="dark"] .v4-player__bar{background:#0d1930}
-.v4-player__t{font-weight:800;font-size:.95rem;margin:0;flex:1 1 220px;min-width:0}
-.v4-player__x{
-  margin-inline-start:auto;border:0;background:transparent;color:var(--v3-ink-3);
-  font-weight:800;font-size:.82rem;cursor:pointer;padding:8px;border-radius:10px;
-}
-.v4-player__x:hover{background:color-mix(in srgb,var(--v3-ink-3) 12%, transparent)}
+.v4-player__frame iframe,.v4-player__frame > div{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+
+/* عنوان الدرس والوصف تحت الفيديو */
+.v4-lhead{padding:16px 0 6px}
+.v4-lhead__kicker{margin:0 0 6px;font-size:.78rem;font-weight:800;color:var(--v3-ink-3)}
+.v4-lhead__title{margin:0 0 8px;font-size:clamp(1.1rem,2.2vw,1.45rem);line-height:1.5}
+.v4-lhead__desc{margin:0 0 14px;font-size:.92rem;line-height:1.85;color:var(--v3-ink-2);max-width:72ch}
 
 /* صفوف الدروس كأزرار */
 .v-lessons li{list-style:none}
@@ -240,6 +253,53 @@ body.v4-hdr-up .site-header{transform:translateY(0)}
   background:var(--v3-orange-soft);color:#8a5a12;font-size:.86rem;font-weight:700;line-height:1.7;
 }
 [data-theme="dark"] .v4-note{color:#f7c489}
+
+
+/* ---------- 7b) الاختبار المقفول ---------- */
+.v4-lock{
+  padding:clamp(18px,3vw,28px);border-radius:var(--v3-r-lg);
+  background:var(--v3-bg-soft);text-align:center;
+}
+[data-theme="dark"] .v4-lock{background:#0d1930}
+.v4-lock__ico{font-size:1.5rem;line-height:1;margin-bottom:8px}
+.v4-lock__t{margin:0 0 8px;font-size:1rem}
+.v4-lock__p{margin:0 auto 14px;max-width:56ch;font-size:.9rem;line-height:1.85;color:var(--v3-ink-2)}
+.v4-lock__bar{height:6px;border-radius:99px;background:var(--v3-line);overflow:hidden;max-width:420px;margin:0 auto 8px}
+.v4-lock__bar > span{display:block;height:100%;width:0;background:var(--v3-orange);transition:width 400ms var(--v3-ease-out)}
+.v4-lock__pct{margin:0;font-size:.8rem;font-weight:800;color:var(--v3-ink-3)}
+.v4-toast{
+  position:fixed;inset-inline:50% auto;bottom:calc(var(--v3-nav-h) + 22px);
+  transform:translate(50%,20px);opacity:0;
+  background:var(--v3-navy-800);color:#fff;font-weight:700;font-size:.9rem;
+  padding:12px 18px;border-radius:999px;z-index:1400;max-width:90vw;text-align:center;
+  transition:opacity 260ms var(--v3-ease-soft),transform 260ms var(--v3-ease-out);
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.4);
+}
+.v4-toast.is-on{opacity:1;transform:translate(50%,0)}
+.v4-lesson.is-active{background:color-mix(in srgb,var(--v3-navy-700) 9%, transparent);box-shadow:inset -3px 0 0 var(--v3-orange)}
+[data-theme="dark"] .v4-lesson.is-active{background:rgba(126,166,255,.12)}
+
+/* ---------- 7c) موبايل: عمود واحد وفيديو بعرض الشاشة ---------- */
+@media (max-width:900px){
+  .v4-learn{grid-template-columns:1fr;gap:22px}
+  .v4-learn__side{position:static;max-height:none;overflow:visible;order:2}
+  .v4-player__frame{
+    width:100vw;
+    margin-inline:calc(50% - 50vw);
+  }
+  .v4-lhead{padding-top:14px}
+  .v4-lhead__title{font-size:1.08rem}
+  .v4-quiz{margin-top:6px}
+}
+
+
+/* ---------- 7d) شريط الدرس بعرض الصفحة ---------- */
+.v4-band{padding:clamp(18px,3vw,30px) 0 8px;border-top:1px solid var(--v3-line);margin-top:clamp(18px,3vw,28px)}
+.v4-after{padding-top:clamp(10px,2vw,18px)}
+@media (max-width:900px){
+  .v4-band{padding-top:0;border-top:0;margin-top:10px}
+}
+
 
 /* ---------- 8) موبايل: إيقاع أهدى ولمسات أكبر ---------- */
 @media (max-width:760px){

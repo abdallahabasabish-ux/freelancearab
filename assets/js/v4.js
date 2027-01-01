@@ -154,18 +154,69 @@
     host.insertBefore(box, anchor);
   }
 
+
+  /* ======================================================================
+     4b) موبايل: كارت الشراء ينزل تحت مشغّل الدروس
+     ====================================================================== */
+  function mobileBuyCard() {
+    var mq = window.matchMedia('(max-width:900px)');
+    var band = document.querySelector('.v4-band');
+    var course = document.querySelector('.Le-course');
+    if (!band || !course) return;
+    var buy = course.querySelector('.v-buycard');
+    if (!buy) return;
+    var home = buy.parentNode;
+    function apply() {
+      if (mq.matches) {
+        if (buy.parentNode !== band.parentNode || buy.previousElementSibling !== band) {
+          band.parentNode.insertBefore(buy, band.nextSibling);
+        }
+      } else if (buy.parentNode !== home) {
+        home.appendChild(buy);
+      }
+    }
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+    else if (mq.addListener) mq.addListener(apply);
+  }
+
   /* ======================================================================
      5) كورس «ابدأ على مستقل»: مشغّل + اختبار
      ====================================================================== */
   var QUIZ_URL = '/assets/data/mostaql-quizzes.json';
+  var LESSONS_URL = '/assets/data/mostaql-lessons.json';
   var PASS = 50;
+  var UNLOCK_AT = 0.9;   /* 90% من مدة الفيديو أو النهاية */
 
   function key(n) { return 'v4-mostaql-' + n; }
+  function ukey(n) { return 'v4-mostaql-watched-' + n; }
   function getRes(n) {
     try { return JSON.parse(localStorage.getItem(key(n)) || 'null'); } catch (e) { return null; }
   }
   function setRes(n, res) {
     try { localStorage.setItem(key(n), JSON.stringify(res)); } catch (e) {}
+  }
+  function isUnlocked(n) {
+    try { return localStorage.getItem(ukey(n)) === '1'; } catch (e) { return false; }
+  }
+  function setUnlocked(n) {
+    try { localStorage.setItem(ukey(n), '1'); } catch (e) {}
+  }
+
+  /* ---- YouTube IFrame API (تحميل مرة واحدة) ---- */
+  var ytQueue = [], ytLoading = false;
+  function loadYT(cb) {
+    if (window.YT && window.YT.Player) { cb(); return; }
+    ytQueue.push(cb);
+    if (ytLoading) return;
+    ytLoading = true;
+    window.onYouTubeIframeAPIReady = function () {
+      ytQueue.forEach(function (f) { try { f(); } catch (e) {} });
+      ytQueue = [];
+    };
+    var tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
   }
 
   function player() {
@@ -174,15 +225,16 @@
     var lessons = Array.prototype.slice.call(root.querySelectorAll('.v4-lesson'));
     if (!lessons.length) return;
 
+    var frameEl = root.querySelector('.v4-player__frame');
     var panel = root.querySelector('.v4-player');
-    var frame = panel && panel.querySelector('.v4-player__frame');
-    var titleEl = panel && panel.querySelector('.v4-player__t');
-    var closeBtn = panel && panel.querySelector('.v4-player__x');
+    var numEl = root.querySelector('[data-v4-num]');
+    var titleEl = root.querySelector('[data-v4-title]');
+    var descEl = root.querySelector('[data-v4-desc]');
     var quizBox = root.querySelector('.v4-quiz');
     var progressFill = root.querySelector('.v4-progress__fill');
     var progressTxt = root.querySelector('.v4-progress__txt');
-    var current = null;
-    var quizzes = null;
+
+    var current = null, yt = null, ticker = null, quizzes = null, meta = null;
 
     function updateProgress() {
       var done = lessons.filter(function (l) {
@@ -197,10 +249,61 @@
       });
     }
 
+    function lockedHTML(n) {
+      var l = (meta || []).filter(function (x) { return String(x.n) === String(n); })[0] || {};
+      var title = l.title || '';
+      return '<div class="v4-lock">' +
+        '<div class="v4-lock__ico" aria-hidden="true">🔒</div>' +
+        '<h3 class="v4-lock__t">الاختبار مقفول لحد ما تشوف الدرس</h3>' +
+        '<p class="v4-lock__p">شوف الدرس ' + n + (title ? ' «' + title + '»' : '') +
+        ' عشان الاختبار يتفتح. بيتفتح لوحده لما توصل لـ90% من الفيديو أو تخلّصه.</p>' +
+        '<div class="v4-lock__bar"><span data-v4-watched></span></div>' +
+        '<p class="v4-lock__pct" data-v4-pct>اتفرجت 0% من الدرس</p>' +
+        '</div>';
+    }
+
+    function setWatched(pct) {
+      var bar = quizBox.querySelector('[data-v4-watched]');
+      var txt = quizBox.querySelector('[data-v4-pct]');
+      var p = Math.max(0, Math.min(100, Math.round(pct)));
+      if (bar) bar.style.width = p + '%';
+      if (txt) txt.textContent = 'اتفرجت ' + p + '% من الدرس';
+    }
+
+    function unlockIfWatched() {
+      if (!current || isUnlocked(current)) return;
+      setUnlocked(current);
+      loadQuiz(current);
+      toast('اتفتح اختبار الدرس ' + current + ' — تقدر تجاوبه دلوقتي.');
+    }
+
+    function toast(msg) {
+      if (window.AFA && window.AFA.toast) { window.AFA.toast(msg); return; }
+      var t = document.createElement('div');
+      t.className = 'v4-toast';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(function () { t.classList.add('is-on'); }, 20);
+      setTimeout(function () { t.classList.remove('is-on'); setTimeout(function () { t.remove(); }, 300); }, 3600);
+    }
+
+    function startTracking() {
+      if (ticker) clearInterval(ticker);
+      ticker = setInterval(function () {
+        if (!yt || typeof yt.getCurrentTime !== 'function') return;
+        var dur = 0, cur = 0;
+        try { dur = yt.getDuration(); cur = yt.getCurrentTime(); } catch (e) { return; }
+        if (!dur) return;
+        var pct = (cur / dur) * 100;
+        setWatched(pct);
+        if (pct >= UNLOCK_AT * 100) unlockIfWatched();
+      }, 1000);
+    }
+
     function loadQuiz(n) {
       if (!quizBox) return;
-      quizBox.innerHTML = '<div class="v4-loader is-on"><span class="v4-loader__dot"></span><span class="v4-loader__dot"></span><span class="v4-loader__dot"></span><span>بيت حمّل الاختبار…</span></div>';
       quizBox.hidden = false;
+      quizBox.innerHTML = '<div class="v4-loader is-on"><span class="v4-loader__dot"></span><span class="v4-loader__dot"></span><span class="v4-loader__dot"></span><span>بيت حمّل الاختبار…</span></div>';
       var go = function (data) {
         var set = (data || []).filter(function (x) { return String(x.lesson) === String(n); })[0];
         if (!set) { quizBox.innerHTML = '<p class="v4-note">الاختبار ده لسه مش متاح.</p>'; return; }
@@ -266,44 +369,68 @@
       });
     }
 
+    function setHead(n) {
+      var l = (meta || []).filter(function (x) { return String(x.n) === String(n); })[0] || {};
+      if (numEl) numEl.textContent = n;
+      if (titleEl) titleEl.textContent = l.title || '';
+      if (descEl) descEl.textContent = l.desc || '';
+    }
+
     function openLesson(btn) {
       var n = btn.dataset.lesson;
       var vid = btn.dataset.video;
       lessons.forEach(function (l) { l.classList.toggle('is-active', l === btn); });
       current = n;
-      if (panel && frame) {
-        if (vid) {
-          frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + vid +
-            '?rel=0&modestbranding=1&playsinline=1" title="' + (btn.dataset.title || '') +
-            '" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen loading="lazy"></iframe>';
-          panel.hidden = false;
-          if (titleEl) titleEl.textContent = btn.dataset.title || '';
-        } else {
-          frame.innerHTML = '';
-          panel.hidden = true;
-        }
-      }
-      if (btn.getAttribute('aria-disabled') === 'true') {
+      setHead(n);
+      if (btn.getAttribute('aria-disabled') === 'true' || !vid) {
+        if (panel) panel.hidden = true;
+        if (ticker) { clearInterval(ticker); ticker = null; }
         if (quizBox) {
           quizBox.hidden = false;
           quizBox.innerHTML = '<p class="v4-note">الدرس السابع لسه مش منشور على قناة عرب فريلانسر، فمفيش فيديو ولا اختبار ليه دلوقتي. أول ما ينزل هيظهر هنا على طول.</p>';
         }
         return;
       }
-      loadQuiz(n);
+      if (panel) panel.hidden = false;
+      /* المشغّل */
+      if (yt && typeof yt.loadVideoById === 'function') {
+        yt.loadVideoById(vid);
+      } else {
+        frameEl.innerHTML = '<div id="v4yt"></div>';
+        loadYT(function () {
+          yt = new window.YT.Player('v4yt', {
+            videoId: vid,
+            playerVars: { rel: 0, modestbranding: 1, playsinline: 1, origin: location.origin },
+            events: {
+              onReady: function () { startTracking(); },
+              onStateChange: function (e) {
+                if (e.data === 0) unlockIfWatched();
+                if (e.data === 1) startTracking();
+              }
+            }
+          });
+        });
+      }
+      startTracking();
+      /* الاختبار */
+      if (isUnlocked(n)) loadQuiz(n);
+      else if (quizBox) { quizBox.hidden = false; quizBox.innerHTML = lockedHTML(n); setWatched(0); }
     }
 
     lessons.forEach(function (btn) {
       btn.addEventListener('click', function () { openLesson(btn); });
     });
-    if (closeBtn && panel) {
-      closeBtn.addEventListener('click', function () {
-        panel.hidden = true;
-        if (frame) frame.innerHTML = '';
-        lessons.forEach(function (l) { l.classList.remove('is-active'); });
-      });
-    }
+
+    /* بيانات الدروس (وصف كل درس) */
+    fetch(LESSONS_URL, { cache: 'force-cache' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { meta = d.lessons || []; setHead(current || 1); })
+      .catch(function () {});
+
     updateProgress();
+    /* افتح الدرس الأول على طول زي المنصات */
+    var first = lessons.filter(function (l) { return l.dataset.video; })[0] || lessons[0];
+    if (first) openLesson(first);
   }
 
   /* ======================================================================
@@ -313,6 +440,7 @@
     headerAutoHide();
     scrollMemory();
     mobileFilters();
+    mobileBuyCard();
     player();
     // fast.js بيبني زرار «شوف المزيد» بعد التحميل — نستنى لحد ما يظهر
     var tries = 0;
