@@ -84,8 +84,10 @@ body.v4-hdr-up .site-header{transform:translateY(0)}
 }
 [data-theme="dark"] .afa-bottomnav{background:rgba(9,17,32,.94)}
 
-/* ---------- 5) فلاتر الموبايل: شرائح أفقية ---------- */
+/* ---------- 5) فلاتر الموبايل: شريط مختصر يتفتح ---------- */
 .v4-filters{display:none}
+/* عناصر بتتخفي وقت الفلترة من fast.js — [hidden] لازم يغلب display بتاع الكلاس */
+.Ld-res[hidden],.Ld-sec-h[hidden],.Ld-grid2[hidden]{display:none !important}
 @media (max-width:1023px){
   .Ld-side,.v-side,.Ld-aside{display:none !important}
   .v4-filters{
@@ -94,17 +96,36 @@ body.v4-hdr-up .site-header{transform:translateY(0)}
     top:var(--v3-header-h);
     z-index:700;
     margin:0 calc(-1 * var(--v3-gap)) 14px;
-    padding:8px var(--v3-gap);
-    background:color-mix(in srgb,var(--v3-bg) 94%, transparent);
+    padding:0 var(--v3-gap);
+    background:color-mix(in srgb,var(--v3-bg) 96%, transparent);
     -webkit-backdrop-filter:blur(12px);
     backdrop-filter:blur(12px);
     border-bottom:1px solid var(--v3-line);
-    overflow-x:auto;
-    overscroll-behavior-x:contain;
-    -webkit-overflow-scrolling:touch;
-    scrollbar-width:none;
   }
-  .v4-filters::-webkit-scrollbar{display:none}
+  /* الهيدر بيختفي مع النزول — الشريط يلزق في الحد نفسه بدل ما يسيب فراغ فوقه */
+  body.v4-hdr-down .v4-filters{top:0}
+  .v4-filters__toggle{
+    display:flex;align-items:center;gap:8px;width:100%;min-height:46px;
+    padding:0;background:none;border:0;cursor:pointer;color:var(--v3-ink);
+    font:inherit;text-align:start;
+  }
+  .v4-filters__toggle .v-ico{width:18px;height:18px;flex:none;color:var(--v3-ink-3)}
+  .v4-filters__ttl{font-size:.9rem;font-weight:800}
+  .v4-filters__on{
+    font-size:.8rem;font-weight:800;color:var(--v3-navy-700);background:var(--v3-bg-soft);
+    border-radius:var(--v3-r-full);padding:3px 10px;max-width:50vw;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  [data-theme="dark"] .v4-filters__on{color:#cfe0ff;background:#0e1a2f}
+  .v4-filters__caret{margin-inline-start:auto;transition:transform 200ms var(--v3-ease-soft)}
+  .v4-filters.is-open .v4-filters__caret{transform:rotate(180deg)}
+  .v4-filters__body{
+    display:none;padding-bottom:10px;
+    overflow-x:auto;overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .v4-filters.is-open .v4-filters__body{display:block}
+  .v4-filters__body::-webkit-scrollbar{display:none}
   .v4-filters__row{display:flex;gap:8px;align-items:center;white-space:nowrap}
   .v4-filters__row + .v4-filters__row{margin-top:8px}
   .v4-filters__lbl{

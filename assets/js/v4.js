@@ -116,6 +116,8 @@
 
   /* ======================================================================
      4) شرائح فلاتر الموبايل (بدل السايدبار اللي كان آخر الصفحة)
+     - شريط مختصر (سطر واحد) بيتفتح بالضغط، عشان ما يغطّيش محتوى الكروت
+     - العدد جوه الشريحة بيظهر بس لما بيفرّق فعلاً
      ====================================================================== */
   function mobileFilters() {
     if (document.querySelector('.v4-filters')) return;
@@ -123,28 +125,48 @@
     if (!side) return;
     var groups = side.querySelectorAll('h3');
     if (!groups.length) return;
+    // عدد الكورسات المتاحة فعلاً (المش معلَّمة «قيد الإعداد»)
+    var available = document.querySelectorAll('.v-course:not(.v-course--soon)').length;
     var box = document.createElement('div');
     box.className = 'v4-filters';
     box.setAttribute('aria-label', 'تصفية النتائج');
     var html = '';
-    Array.prototype.forEach.call(groups, function (h) {
+    var current = '';
+    var noFilter = !location.search;
+    Array.prototype.forEach.call(groups, function (h, gi) {
       var ul = h.nextElementSibling;
       if (!ul || ul.tagName !== 'UL') return;
       var chips = '';
+      // مخرج سريع من أي فلتر: «الكل»
+      if (gi === 0) {
+        chips += '<a class="v4-chip' + (noFilter ? ' is-active' : '') + '" href="/courses.html"' +
+          (noFilter ? ' aria-current="page"' : '') + '>الكل</a>';
+      }
       Array.prototype.forEach.call(ul.querySelectorAll('a'), function (a) {
         var b = a.querySelector('b');
+        var n = b ? parseInt(b.textContent.trim(), 10) : NaN;
+        // العدد يظهر بس لو بيقل عن إجمالي المتاح (يعني بيفرّق)، مش «1» مكرر جنب كل حاجة
+        var showN = !isNaN(n) && available > 1 && n < available;
         var label = a.textContent.trim();
         if (b) label = label.replace(b.textContent.trim(), '').trim();
         var active = a.hasAttribute('aria-current') || a.classList.contains('is-active') ||
           (a.getAttribute('href') && location.search && a.getAttribute('href') === location.pathname + location.search);
+        if (active && !current) current = label;
         chips += '<a class="v4-chip' + (active ? ' is-active' : '') + '" href="' + a.getAttribute('href') + '"' +
           (active ? ' aria-current="page"' : '') + '>' + label +
-          (b ? '<b>' + b.textContent.trim() + '</b>' : '') + '</a>';
+          (showN ? '<b>' + n + '</b>' : '') + '</a>';
       });
       if (chips) html += '<div class="v4-filters__row"><span class="v4-filters__lbl">' + h.textContent.trim() + '</span>' + chips + '</div>';
     });
     if (!html) return;
-    box.innerHTML = html;
+    box.innerHTML =
+      '<button class="v4-filters__toggle" type="button" aria-expanded="false" aria-controls="v4FiltersBody">' +
+        '<svg class="v-ico" aria-hidden="true"><use href="/assets/icons/sprite-v2.svg#i-level"></use></svg>' +
+        '<span class="v4-filters__ttl">تصفية</span>' +
+        (current ? '<span class="v4-filters__on">' + current + '</span>' : '') +
+        '<svg class="v-ico v4-filters__caret" aria-hidden="true"><use href="/assets/icons/sprite-v2.svg#i-chevron-down"></use></svg>' +
+      '</button>' +
+      '<div class="v4-filters__body" id="v4FiltersBody">' + html + '</div>';
 
     var anchor = document.querySelector('.Ld-res') || document.querySelector('.Ld-grid2') ||
       document.querySelector('.v-grid') || document.querySelector('main');
@@ -152,6 +174,12 @@
     // قبل النتائج مباشرة
     var host = anchor.closest('.container') || anchor.parentNode;
     host.insertBefore(box, anchor);
+
+    var btn = box.querySelector('.v4-filters__toggle');
+    if (btn) btn.addEventListener('click', function () {
+      var open = box.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
   }
 
 

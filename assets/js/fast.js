@@ -29,7 +29,7 @@
     document.body.appendChild(nav);
   }
 
-  var state = { q: '', cat: '' };
+  var state = { q: '', cat: '', catSlug: '' };
 
   function allItems() {
     return Array.prototype.slice.call(document.querySelectorAll('.v-course, .Lf-row'));
@@ -43,8 +43,10 @@
   function applyFilter() {
     var list = allItems(), shown = 0, q = state.q.trim();
     list.forEach(function (el) {
-      var ok = (!q || textOf(el).indexOf(q) > -1) && (!state.cat || catOf(el).indexOf(state.cat) > -1);
+      var ok = (!q || textOf(el).indexOf(q) > -1) && (!state.cat || catOf(el).indexOf(state.cat) > -1) &&
+        (!state.catSlug || (el.getAttribute('data-category') || '') === state.catSlug);
       el.classList.toggle('afa-hidden', !ok);
+      el.style.display = ok ? '' : 'none';
       if (ok) shown++;
     });
     var empty = document.getElementById('afaEmpty');
@@ -57,6 +59,35 @@
       host.parentNode.insertBefore(empty, host.nextSibling);
     }
     if (empty) empty.hidden = shown > 0;
+    syncSections();
+  }
+
+  /* الأقسام والعناوين تتبع نتيجة الفلترة (بس لما يكون فيه فلتر شغّال) */
+  function filtersActive() { return !!(state.q.trim() || state.cat || state.catSlug); }
+
+  function syncSections() {
+    var active = filtersActive();
+    Array.prototype.forEach.call(document.querySelectorAll('.Ld-sec-h'), function (h) {
+      var grid = h.nextElementSibling;
+      if (!grid || !grid.querySelector('.v-course')) return;
+      var any = !active || Array.prototype.some.call(grid.querySelectorAll('.v-course'), function (c) {
+        return c.style.display !== 'none';
+      });
+      h.hidden = !any;
+      grid.hidden = !any;
+    });
+    var res = document.querySelector('.Ld-res');
+    if (!res) return;
+    var h2 = res.querySelector('h2');
+    var grid = res.nextElementSibling;
+    if (!h2 || !grid) return;
+    if (res.dataset.afaOrig === undefined) res.dataset.afaOrig = h2.textContent.trim();
+    var n = 0;
+    Array.prototype.forEach.call(grid.querySelectorAll('.v-course'), function (c) {
+      if (c.style.display !== 'none') n++;
+    });
+    res.hidden = active && n === 0;
+    h2.textContent = !active ? res.dataset.afaOrig : (n === 1 ? 'كورس واحد متاح الآن' : n + ' كورس متاح الآن');
   }
 
   function wireSearch() {
@@ -113,7 +144,20 @@
       });
   }
 
-  function init() { buildBottomNav(); wireSearch(); wireChips(); wireLoadMore(); }
+  function init() {
+    var params = new URLSearchParams(location.search);
+    state.catSlug = params.get('cat') || '';
+    state.q = params.get('q') || '';
+    buildBottomNav();
+    wireSearch();
+    wireChips();
+    wireLoadMore();
+    if (state.q) {
+      var inp = document.querySelector('input[type="search"]');
+      if (inp) inp.value = state.q;
+    }
+    if (filtersActive()) applyFilter();
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
