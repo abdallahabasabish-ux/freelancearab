@@ -1,0 +1,290 @@
+/* ============================================================================
+   أكاديمية عرب فريلانسر — طبقة v4: تطبيق ويب مسطّح
+   v4.css | تُحمَّل بعد v3.css
+   - كروت بدون حدود أو ظلال: العناصر مسطّحة على الخلفية
+   - إيقاع قراءة أهدى (فييد) بدل صناديق متكررة
+   - هيدر بيختفي مع التمرير لتحت ويرجع مع التمرير لفوق
+   - فلاتر الموبايل في متناول اليد (شرائح أفقية تحت الهيدر)
+   - مشغّل دروس + اختبار داخلي لكورس «ابدأ على مستقل»
+   ========================================================================== */
+
+/* ---------- 0) توكنز v4 ---------- */
+:root{
+  --v4-flat:transparent;
+  --v4-hair:1px solid var(--v3-line);
+  --v4-row:clamp(14px,2vw,20px);
+  --v4-feed-gap:clamp(18px,2.6vw,26px);
+  --v4-chip-h:38px;
+}
+
+/* ---------- 1) الهيدر: يختفي مع النزول ويرجع مع الطلوع ---------- */
+.v-header,.auth-header,.site-header{
+  position:sticky;
+  top:0;
+  z-index:900;
+  will-change:transform;
+  transition:transform 260ms var(--v3-ease-soft),box-shadow 260ms var(--v3-ease-soft),background 260ms var(--v3-ease-soft);
+}
+body.v4-hdr-down .v-header,
+body.v4-hdr-down .auth-header,
+body.v4-hdr-down .site-header{transform:translateY(-102%)}
+body.v4-hdr-up .v-header,
+body.v4-hdr-up .auth-header,
+body.v4-hdr-up .site-header{transform:translateY(0)}
+/* الهيدر المسطّح: خط شعري واحد بدل الظل */
+.v-header,.auth-header,.site-header{border-bottom:1px solid var(--v3-line);box-shadow:none}
+.v-header.v3-scrolled,.auth-header.v3-scrolled{box-shadow:none;border-bottom-color:var(--v3-line-2)}
+
+/* ---------- 2) الكروت: مسطّحة بدون صناديق ---------- */
+.v-course,
+.v-card,
+.v-buycard,
+.path-card,
+.v-feat,
+.v-curriculum,
+.Ld-side,
+.v-panel,
+.card{
+  border:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+}
+.v-course{padding:0;border-radius:var(--v3-r-lg);overflow:visible}
+.v-course__cover{border-radius:var(--v3-r-lg);overflow:hidden}
+.v-course__body{padding:12px 2px 4px !important;gap:7px}
+@media (hover:hover){
+  .v-course:hover{transform:none;box-shadow:none !important;border-color:transparent}
+  .v-course:hover .v-course__cover{transform:translateY(-2px)}
+  .v-course__cover{transition:transform 240ms var(--v3-ease-out)}
+}
+
+/* لوحة الشراء والبطاقات الجانبية: سطح خفيف جدًا بدون ظل */
+.v-buycard{
+  background:var(--v3-bg-soft) !important;
+  border-radius:var(--v3-r-lg);
+  padding:16px;
+}
+[data-theme="dark"] .v-buycard{background:#0d1930 !important}
+
+/* ---------- 3) إيقاع الصفحة: فواصل رقيقة بدل صناديق ---------- */
+.v-sec-h,.Ld-sec-h{margin-bottom:14px}
+.v-footer{border-top:1px solid var(--v3-line)}
+.v-footer__cta{
+  border:0 !important;
+  box-shadow:none !important;
+  border-radius:var(--v3-r-lg);
+}
+.v-hero,.La-hero,.Lb-hero{border-radius:0}
+
+/* ---------- 4) الشريط السفلي: خط شعري فقط ---------- */
+.afa-bottomnav{
+  border-top:1px solid var(--v3-line);
+  box-shadow:none !important;
+  background:color-mix(in srgb,var(--v3-bg) 94%, transparent);
+}
+[data-theme="dark"] .afa-bottomnav{background:rgba(9,17,32,.94)}
+
+/* ---------- 5) فلاتر الموبايل: شرائح أفقية ---------- */
+.v4-filters{display:none}
+@media (max-width:1023px){
+  .Ld-side,.v-side,.Ld-aside{display:none !important}
+  .v4-filters{
+    display:block;
+    position:sticky;
+    top:var(--v3-header-h);
+    z-index:700;
+    margin:0 calc(-1 * var(--v3-gap)) 14px;
+    padding:8px var(--v3-gap);
+    background:color-mix(in srgb,var(--v3-bg) 94%, transparent);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--v3-line);
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .v4-filters::-webkit-scrollbar{display:none}
+  .v4-filters__row{display:flex;gap:8px;align-items:center;white-space:nowrap}
+  .v4-filters__row + .v4-filters__row{margin-top:8px}
+  .v4-filters__lbl{
+    font-size:.7rem;font-weight:800;letter-spacing:.4px;color:var(--v3-ink-3);
+    text-transform:uppercase;flex:none;padding-inline-end:2px;
+  }
+  .v4-chip{
+    display:inline-flex;align-items:center;gap:6px;flex:none;
+    min-height:var(--v4-chip-h);padding:0 14px;border-radius:var(--v3-r-full);
+    background:var(--v3-bg-soft);color:var(--v3-ink-2);
+    font-size:.86rem;font-weight:700;text-decoration:none;
+    border:1px solid transparent;
+    transition:background 160ms var(--v3-ease-soft),color 160ms var(--v3-ease-soft);
+  }
+  [data-theme="dark"] .v4-chip{background:#0e1a2f;color:#c7d3e6}
+  .v4-chip b{
+    font-size:.72rem;font-weight:800;color:var(--v3-ink-3);
+    background:color-mix(in srgb,var(--v3-ink-3) 14%, transparent);
+    border-radius:var(--v3-r-full);padding:1px 6px;
+  }
+  .v4-chip[aria-current],.v4-chip.is-active{background:var(--v3-navy-800);color:#fff}
+  .v4-chip[aria-current] b,.v4-chip.is-active b{color:#dbe6f7;background:rgba(255,255,255,.16)}
+}
+
+/* ---------- 6) التحميل التلقائي ---------- */
+.v4-sentinel{height:1px}
+.v4-loader{
+  display:none;align-items:center;justify-content:center;gap:10px;
+  padding:22px 0 8px;color:var(--v3-ink-3);font-size:.85rem;font-weight:700;
+}
+.v4-loader.is-on{display:flex}
+.v4-loader__dot{
+  width:8px;height:8px;border-radius:50%;background:var(--v3-orange);
+  animation:v4pulse 900ms infinite var(--v3-ease-soft);
+}
+.v4-loader__dot:nth-child(2){animation-delay:120ms}
+.v4-loader__dot:nth-child(3){animation-delay:240ms}
+@keyframes v4pulse{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
+.afa-loadmore{display:none !important}
+
+/* ---------- 7) مشغّل الدروس + الاختبار ---------- */
+.v4-player{
+  margin:0 0 clamp(18px,3vw,26px);
+  border-radius:var(--v3-r-lg);
+  overflow:hidden;
+  background:#0a1220;
+  scroll-margin-top:calc(var(--v3-header-h) + 16px);
+}
+.v4-player[hidden]{display:none}
+.v4-player__frame{position:relative;aspect-ratio:16/9;background:#0a1220}
+.v4-player__frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.v4-player__bar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 14px;background:var(--v3-bg-soft);
+  border-top:1px solid var(--v3-line);
+}
+[data-theme="dark"] .v4-player__bar{background:#0d1930}
+.v4-player__t{font-weight:800;font-size:.95rem;margin:0;flex:1 1 220px;min-width:0}
+.v4-player__x{
+  margin-inline-start:auto;border:0;background:transparent;color:var(--v3-ink-3);
+  font-weight:800;font-size:.82rem;cursor:pointer;padding:8px;border-radius:10px;
+}
+.v4-player__x:hover{background:color-mix(in srgb,var(--v3-ink-3) 12%, transparent)}
+
+/* صفوف الدروس كأزرار */
+.v-lessons li{list-style:none}
+.v4-lesson{
+  display:flex;align-items:center;gap:12px;width:100%;
+  padding:12px 10px;border:0;background:transparent;
+  border-radius:12px;text-align:start;cursor:pointer;
+  font:inherit;color:inherit;
+  transition:background 160ms var(--v3-ease-soft);
+}
+.v4-lesson:hover{background:var(--v3-bg-soft)}
+[data-theme="dark"] .v4-lesson:hover{background:#0e1a2f}
+.v4-lesson.is-active{background:color-mix(in srgb,var(--v3-navy-700) 8%, transparent)}
+.v4-lesson .v-num{
+  width:26px;height:26px;border-radius:50%;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--v3-bg-soft);color:var(--v3-ink-2);font-size:.8rem;font-weight:800;
+}
+[data-theme="dark"] .v4-lesson .v-num{background:#132441;color:#c7d3e6}
+.v4-lesson.is-done .v-num{background:var(--v3-orange);color:#1a1206}
+.v4-lesson__t{flex:1 1 auto;min-width:0;font-size:.93rem;font-weight:700;line-height:1.5}
+.v4-lesson__meta{font-size:.74rem;font-weight:700;color:var(--v3-ink-3);white-space:nowrap}
+.v4-lesson__tag{
+  font-size:.72rem;font-weight:800;color:#8a5a12;background:var(--v3-orange-soft);
+  border-radius:var(--v3-r-full);padding:2px 8px;white-space:nowrap;
+}
+[data-theme="dark"] .v4-lesson__tag{color:#f7c489}
+.v4-lesson[aria-disabled="true"]{cursor:not-allowed;opacity:.7}
+
+/* الاختبار */
+.v4-quiz{
+  margin-top:14px;padding:clamp(14px,2.4vw,20px);
+  border-radius:var(--v3-r-lg);background:var(--v3-bg-soft);
+}
+[data-theme="dark"] .v4-quiz{background:#0d1930}
+.v4-quiz[hidden]{display:none}
+.v4-quiz__head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.v4-quiz__head h3{margin:0;font-size:1rem}
+.v4-quiz__head span{font-size:.78rem;font-weight:700;color:var(--v3-ink-3)}
+.v4-q{padding:14px 0;border-top:1px solid var(--v3-line)}
+.v4-q:first-of-type{border-top:0;padding-top:4px}
+.v4-q__p{font-size:.93rem;font-weight:800;line-height:1.7;margin:0 0 10px}
+.v4-q__opts{display:grid;gap:8px}
+.v4-opt{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:11px 12px;border-radius:12px;cursor:pointer;
+  background:var(--v3-bg);border:1px solid var(--v3-line);
+  font-size:.9rem;line-height:1.6;
+  transition:border-color 160ms var(--v3-ease-soft),background 160ms var(--v3-ease-soft);
+}
+[data-theme="dark"] .v4-opt{background:#0a1425;border-color:#1d2c47}
+.v4-opt:hover{border-color:var(--v3-line-2)}
+.v4-opt input{margin-top:3px;accent-color:var(--v3-orange)}
+.v4-opt.is-right{border-color:#2f9e63;background:color-mix(in srgb,#2f9e63 10%,transparent)}
+.v4-opt.is-wrong{border-color:#d94a4a;background:color-mix(in srgb,#d94a4a 10%,transparent)}
+.v4-quiz__foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.v4-quiz__score{font-size:.9rem;font-weight:800}
+.v4-quiz__score.is-pass{color:#227a4d}
+.v4-quiz__score.is-fail{color:#b93a3a}
+[data-theme="dark"] .v4-quiz__score.is-pass{color:#5fd39a}
+[data-theme="dark"] .v4-quiz__score.is-fail{color:#ff8f8f}
+.v4-progress{
+  display:flex;align-items:center;gap:10px;margin:14px 0 0;
+  font-size:.82rem;font-weight:700;color:var(--v3-ink-2);
+}
+.v4-progress__bar{flex:1 1 auto;height:6px;border-radius:99px;background:var(--v3-line);overflow:hidden}
+.v4-progress__fill{height:100%;background:var(--v3-orange);width:0;transition:width 400ms var(--v3-ease-out)}
+.v4-note{
+  margin:12px 0 0;padding:12px 14px;border-radius:12px;
+  background:var(--v3-orange-soft);color:#8a5a12;font-size:.86rem;font-weight:700;line-height:1.7;
+}
+[data-theme="dark"] .v4-note{color:#f7c489}
+
+/* ---------- 8) موبايل: إيقاع أهدى ولمسات أكبر ---------- */
+@media (max-width:760px){
+  .Ld-grid2,.v-grid{gap:22px !important}
+  .v-course__body{padding:10px 0 2px !important}
+  .v-course__title{font-size:1rem}
+  .v-course__desc{font-size:.86rem;line-height:1.7}
+  .v-btn,.btn{min-height:46px}
+  body.v3-has-nav{padding-bottom:calc(var(--v3-nav-h) + 18px)}
+  .v4-player{border-radius:14px}
+  .v4-lesson{padding:13px 6px}
+  .v4-opt{padding:12px}
+}
+
+
+/* ---------- 10) حالة فراغ ---------- */
+.v4-empty{
+  padding:clamp(22px,4vw,40px);border-radius:var(--v3-r-lg);
+  background:var(--v3-bg-soft);text-align:center;
+}
+[data-theme="dark"] .v4-empty{background:#0d1930}
+.v4-empty h3{margin:0 0 8px;font-size:1.05rem}
+.v4-empty p{margin:0 auto 16px;max-width:48ch;color:var(--v3-ink-2);font-size:.9rem;line-height:1.85}
+.v4-q__n{display:inline-block;min-width:1.4em;font-weight:800;color:var(--v3-ink-3)}
+
+
+/* ---------- 11) كورس واحد بس: ياخد الصف كله بدل نص فاضي ---------- */
+@media (min-width:761px){
+  .Ld-grid2:has(> .v-course:only-child),
+  .v-grid:has(> .v-course:only-child){grid-template-columns:1fr}
+  .Ld-grid2:has(> .v-course:only-child) > .v-course,
+  .v-grid:has(> .v-course:only-child) > .v-course{
+    display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+    align-items:center;gap:clamp(18px,3vw,36px);
+  }
+  .Ld-grid2:has(> .v-course:only-child) > .v-course .v-course__body,
+  .v-grid:has(> .v-course:only-child) > .v-course .v-course__body{padding:0 !important;gap:10px}
+  .Ld-grid2:has(> .v-course:only-child) > .v-course .v-course__title,
+  .v-grid:has(> .v-course:only-child) > .v-course .v-course__title{font-size:1.35rem}
+  .Ld-grid2:has(> .v-course:only-child) > .v-course .v-course__desc,
+  .v-grid:has(> .v-course:only-child) > .v-course .v-course__desc{font-size:.92rem}
+}
+
+/* ---------- 9) تقليل الحركة ---------- */
+@media (prefers-reduced-motion:reduce){
+  .v-header,.auth-header{transition:none}
+  .v4-loader__dot{animation:none}
+}

@@ -1,0 +1,61 @@
+{
+ "course": "mostaql-start",
+ "title": "ابدأ على مستقل من الصفر",
+ "playlist": "https://www.youtube.com/playlist?list=PLdsk7zwO92HE",
+ "lessons": [
+  {
+   "n": 1,
+   "title": "ما هي منصة مستقل وكيف تعمل؟",
+   "videoId": "oqJM5WCtV3c",
+   "available": true
+  },
+  {
+   "n": 2,
+   "title": "إنشاء الحساب",
+   "videoId": "DhEx2K10xQw",
+   "available": true
+  },
+  {
+   "n": 3,
+   "title": "طلب الانضمام كمستقل",
+   "videoId": "GbPbalGeGCg",
+   "available": true
+  },
+  {
+   "n": 4,
+   "title": "بناء معرض الأعمال",
+   "videoId": "k2h44KC8zZk",
+   "available": true
+  },
+  {
+   "n": 5,
+   "title": "الملف الشخصي والنبذة",
+   "videoId": "5DnKp1fXZxQ",
+   "available": true
+  },
+  {
+   "n": 6,
+   "title": "توثيق الهوية",
+   "videoId": "Hbr9HGPQ0Ns",
+   "available": true
+  },
+  {
+   "n": 7,
+   "title": "تصفح المشاريع واختيار المناسب",
+   "videoId": null,
+   "available": false
+  },
+  {
+   "n": 8,
+   "title": "أول عرض لك",
+   "videoId": "FvhYnX1GFKM",
+   "available": true
+  },
+  {
+   "n": 9,
+   "title": "بعد قبول عرضك: الخطوات القادمة",
+   "videoId": "cJJ2Uo5x9vk",
+   "available": true
+  }
+ ]
+}

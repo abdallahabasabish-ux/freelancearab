@@ -21,7 +21,7 @@ let course = null, user = null, applied = { percent: 0, code: '' };
 const DEMO_COURSE = {
   id: 'demo-design', title: 'أساسيات التصميم الجرافيكي', price: 899,
   shortDesc: 'من أول مبدأ تصميم لحد ملف جاهز للعميل.', lessonsCount: 24,
-  level: 'beginner', category: 'التصميم', instructor: 'مصطفى مكرم'
+  level: 'beginner', category: 'التصميم', instructor: 'أكاديمية عرب فريلانسر'
 };
 
 (async function main() {
@@ -65,7 +65,7 @@ function renderSummary() {
   $('#coWrap').hidden = false;
   $('#coCrumb').textContent = course.title;
   $('#coTitle').textContent = course.title;
-  const thumb = getThumb(course) || '/assets/img/course-photoshop-2026-basics.svg';
+  const thumb = getThumb(course) || '/assets/img/course-mostaql-start.jpg';
   const img = $('#coThumb');
   img.src = thumb;
   img.alt = course.title;

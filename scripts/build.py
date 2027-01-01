@@ -6,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://courses.freelancearab.com'
 NAME = 'أكاديمية عرب فريلانسر'
 EMAIL = 'freelancearab@hotmail.com'
-SLUG_OVERRIDE = {'5PyqpJeTRQ5JlTV7sXw1': 'photoshop-2026-basics'}
+SLUG_OVERRIDE = {}
 TODAY = datetime.date.today().isoformat()
 esc = html.escape
 

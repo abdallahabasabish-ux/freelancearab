@@ -8,7 +8,7 @@
    - طلبات Firebase/Auth: تمرير مباشر دون تخزين أبداً
    ============================================================ */
 
-const VERSION = 'v1.1.0';
+const VERSION = 'v1.2.0';
 const STATIC_CACHE  = `afa-static-${VERSION}`;
 const PAGES_CACHE   = `afa-pages-${VERSION}`;
 const IMAGES_CACHE  = `afa-images-${VERSION}`;
@@ -23,6 +23,10 @@ const PRECACHE_URLS = [
   '/vendor/motion.js',
   '/assets/js/v3.js',
   '/assets/css/v3.css',
+  '/assets/css/v4.css',
+  '/assets/js/v4.js',
+  '/assets/data/mostaql-quizzes.json',
+  '/assets/data/mostaql-lessons.json',
   '/assets/js/firebase-config.js',
   '/assets/js/theme.js',
   '/assets/js/main.js',

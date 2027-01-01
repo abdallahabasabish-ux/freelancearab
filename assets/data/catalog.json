@@ -9,13 +9,6 @@
    "tags": "بداية العمل الحر مبتدئ مجاني"
   },
   {
-   "kind": "كورس",
-   "title": "أساسيات أدوبي فوتوشوب 2026",
-   "desc": "من فتح البرنامج إلى أول تصميم جاهز: الملفات والمقاسات، أنظمة الألوان، الدقة، والطبقات · مع المدرّب مصطفى مكرم.",
-   "url": "/course/photoshop-2026-basics/",
-   "tags": "التصميم مبتدئ مجاني"
-  },
-  {
    "kind": "قريباً",
    "title": "التسعير وكتابة العروض الرابحة",
    "desc": "تحسب سعرك من وقتك الحقيقي، وتكتب عرضاً يشرح القيمة بدل الخصم.",
@@ -167,17 +160,6 @@
    "category": "start",
    "status": "youtube",
    "cover": "/assets/img/course-mostaql-start.jpg"
-  },
-  {
-   "id": "5PyqpJeTRQ5JlTV7sXw1",
-   "slug": "photoshop-2026-basics",
-   "title": "أساسيات أدوبي فوتوشوب 2026",
-   "lessons": 5,
-   "duration": "55 دقيقة فيديو",
-   "level": "beginner",
-   "category": "design",
-   "status": "live",
-   "cover": "/assets/img/course-photoshop-2026-basics.jpg"
   }
  ]
 }
