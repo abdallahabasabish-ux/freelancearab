@@ -522,6 +522,19 @@ body.v4-hdr-up .site-header{transform:translateY(0)}
 [data-theme="dark"] .v4-post:hover .v4-post__t{color:#9dbcff}
 .v4-post__meta{font-size:.74rem;font-weight:700;color:var(--v3-ink-3)}
 
+.v4-dots{
+  display:none;align-items:center;justify-content:center;gap:6px;
+  margin:12px 0 0;padding:0;list-style:none;
+}
+.v4-dots button{
+  display:block;width:6px;height:6px;padding:0;border:0;border-radius:999px;
+  background:rgba(11,35,80,.22);cursor:pointer;
+  transition:width 200ms var(--v3-ease-out),background 200ms var(--v3-ease-out);
+}
+.v4-dots button[aria-current="true"]{width:18px;background:var(--v3-orange-600,#f5821f)}
+[data-theme="dark"] .v4-dots button{background:rgba(255,255,255,.28)}
+[data-theme="dark"] .v4-dots button[aria-current="true"]{background:var(--v3-orange-600,#f5821f)}
+
 /* لو الصفحة فيها 3 أو 2 مقالات بس: الكروت تاخد الصف كله من غير خانة فاضية */
 @media (min-width:1101px){
   .v4-posts:has(> li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -540,17 +553,14 @@ body.v4-hdr-up .site-header{transform:translateY(0)}
     gap:12px;overflow-x:auto;overflow-y:hidden;
     scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
     scrollbar-width:none;padding-bottom:4px;
-    /* الكارت الجاي بيدوب عند حرف الشاشة بدل ما نصه يبان مقصوص */
-    -webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 44px),transparent 100%);
-    mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 44px),transparent 100%);
   }
   .v4-posts::-webkit-scrollbar{display:none}
   .v4-posts > li{
     flex:0 0 auto;flex-shrink:0;width:85%;max-width:320px;
     scroll-snap-align:start;
   }
-  /* مساحة في آخر الشريط عشان الكارت الأخير ما يقفش في منطقة الدوبان */
-  .v4-posts > li:last-child{margin-inline-end:44px}
   .v4-post{width:100%}
   .v4-post__t{font-size:.92rem}
+  /* نقاط الشريط: بتتحرك مع السحب وبتوصلك للكارت اللي تختاره */
+  .v4-dots.is-on{display:flex}
 }

@@ -434,6 +434,54 @@
   }
 
   /* ======================================================================
+     نقاط شريط «مقالات مرتبطة» على الموبايل: بتتحرك مع السحب وبتنقلك للكارت
+     ====================================================================== */
+  function relatedDots() {
+    var strip = document.querySelector('.v4-related .v4-posts');
+    if (!strip) return;
+    var items = [].slice.call(strip.children);
+    if (items.length < 2 || items.length > 8) return;
+
+    var box = document.createElement('div');
+    box.className = 'v4-dots';
+    box.setAttribute('role', 'tablist');
+    box.setAttribute('aria-label', 'مقالات مرتبطة');
+
+    var btns = items.map(function (li, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', 'المقال ' + (i + 1));
+      b.addEventListener('click', function () {
+        var d = li.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+        strip.scrollBy({ left: d, behavior: reduce ? 'auto' : 'smooth' });
+      });
+      box.appendChild(b);
+      return b;
+    });
+    strip.parentNode.insertBefore(box, strip.nextSibling);
+
+    var raf = 0;
+    function sync() {
+      raf = 0;
+      var on = strip.scrollWidth - strip.clientWidth > 8;
+      box.classList.toggle('is-on', on);
+      if (!on) return;
+      var base = strip.getBoundingClientRect().left, best = 0, bestD = Infinity;
+      items.forEach(function (li, i) {
+        var d = Math.abs(li.getBoundingClientRect().left - base);
+        if (d < bestD - 1) { bestD = d; best = i; }
+      });
+      btns.forEach(function (b, i) { b.setAttribute('aria-current', i === best ? 'true' : 'false'); });
+    }
+    function queue() { if (!raf) raf = requestAnimationFrame(sync); }
+
+    strip.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    sync();
+  }
+
+  /* ======================================================================
      التشغيل
      ====================================================================== */
   function init() {
@@ -442,6 +490,7 @@
     mobileFilters();
     mobileBuyCard();
     player();
+    relatedDots();
     // fast.js بيبني زرار «شوف المزيد» بعد التحميل — نستنى لحد ما يظهر
     var tries = 0;
     (function waitMore() {
