@@ -540,8 +540,17 @@ body.v4-hdr-up .site-header{transform:translateY(0)}
     gap:12px;overflow-x:auto;overflow-y:hidden;
     scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
     scrollbar-width:none;padding-bottom:4px;
+    /* الكارت الجاي بيدوب عند حرف الشاشة بدل ما نصه يبان مقصوص */
+    -webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 44px),transparent 100%);
+    mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 44px),transparent 100%);
   }
   .v4-posts::-webkit-scrollbar{display:none}
-  .v4-posts > li{flex:0 0 78%;scroll-snap-align:start}
+  .v4-posts > li{
+    flex:0 0 auto;flex-shrink:0;width:85%;max-width:320px;
+    scroll-snap-align:start;
+  }
+  /* مساحة في آخر الشريط عشان الكارت الأخير ما يقفش في منطقة الدوبان */
+  .v4-posts > li:last-child{margin-inline-end:44px}
+  .v4-post{width:100%}
   .v4-post__t{font-size:.92rem}
 }
